@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NearFlow</string>
+    <string name="brand_slogan">Your Needs. Our Flow.</string>
+
+    <!-- Language -->
+    <string name="lang_english">English</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_switch_cd">Switch language</string>
+    <string name="choose_language_title">Choose your language</string>
+    <string name="choose_language_subtitle">You can change this anytime in Profile or Settings</string>
+
+    <!-- Zepto/Swiggy Style Header & Search -->
+    <string name="delivery_eta_badge">FAST DELIVERY</string>
+    <string name="greeting_welcome">Vanakkam</string>
+    <string name="greeting_hello">Vanakkam, %1$s</string>
+    <string name="search_hint">Search water cans, rice, dal…</string>
+    <string name="search_hint_1">Search \"20L RO Water Can\"…</string>
+    <string name="search_hint_2">Search \"Ponni Boiled Rice\"…</string>
+    <string name="search_hint_3">Search \"Premium Toor Dal\"…</string>
+    <string name="search_hint_4">Search \"Gingelly Oil\"…</string>
+    <string name="clear_search_cd">Clear search</string>
+
+    <!-- Zepto Hero Carousel & Emotional Home Copy -->
+    <string name="hero_1_tag">PURE HYDRATION</string>
+    <string name="hero_1_title">Chilled 20L Cans\nat Your Doorstep</string>
+    <string name="hero_1_cta">Order Now</string>
+
+    <string name="hero_2_tag">SET &amp; FORGET</string>
+    <string name="hero_2_title">Weekly Water Pass\nPause Anytime</string>
+    <string name="hero_2_cta">Start Pass</string>
+
+    <string name="hero_3_tag">DAILY STAPLES</string>
+    <string name="hero_3_title">Rice, Dal &amp; Oil\nDelivered Together</string>
+    <string name="hero_3_cta">Browse All</string>
+
+    <string name="promise_1">Doorstep Delivery</string>
+    <string name="promise_2">Empty Can Tracking</string>
+    <string name="promise_3">Easy Month-End Pay</string>
+
+    <string name="footer_headline">Every Drop.\nOn Time.</string>
+    <string name="footer_subline">NearFlow • Crafted with care in Chennai</string>
+
+    <!-- Zepto-style Playful In-App Popups -->
+    <string name="dismiss_cd">Dismiss</string>
+    <string name="nudge_thirsty_title">Thirsty? Need water cans?</string>
+    <string name="nudge_thirsty_sub">Tap to add a chilled 20L RO can right now</string>
+    <string name="nudge_thirsty_cta">+ Add Can</string>
+
+    <string name="nudge_staples_title">Cooking tonight? Stock up!</string>
+    <string name="nudge_staples_sub">Grab Ponni rice, toor dal &amp; gingelly oil</string>
+    <string name="nudge_staples_cta">See Rice</string>
+
+    <string name="nudge_pass_title">Never run out on Mondays</string>
+    <string name="nudge_pass_sub">Auto-schedule your cans with 1 tap</string>
+    <string name="nudge_pass_cta">Set Pass</string>
+    <string name="notifications_cd">Notifications</string>
+    <string name="role_switcher_label">Switch Workspace</string>
+    <string name="demo_sheet_title">Account &amp; Workspace</string>
+
+    <!-- Roles -->
+    <string name="role_customer">Customer</string>
+    <string name="role_delivery">Delivery</string>
+    <string name="role_owner">Owner</string>
+    <string name="role_onboarding">Onboarding</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_deliveries">Deliveries</string>
+    <string name="nav_summary">Summary</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_inventory">Stock</string>
+    <string name="nav_billing">Billing</string>
+
+    <!-- Compact Stats Strip -->
+    <string name="stat_cans">This month</string>
+    <string name="stat_due">Balance due</string>
+    <string name="stat_empty">Empty cans</string>
+    <string name="cans_count_unit">%1$d cans</string>
+
+    <!-- Storefront Grid, Cart & Checkout -->
+    <string name="section_catalogue_title">Daily Essentials</string>
+    <string name="shop_products_count">%1$d items</string>
+    <string name="filter_all">All</string>
+    <string name="add_button">ADD</string>
+    <string name="cart_items_format">%1$d item(s) • %2$s</string>
+    <string name="view_cart_cta">Checkout</string>
+    <string name="checkout_title">Confirm Order</string>
+    <string name="payment_method_label">Payment Method</string>
+    <string name="payment_cod">Cash on Delivery</string>
+    <string name="payment_credit">Month-End Credit</string>
+    <string name="delivery_slot_label">Delivery Slot</string>
+    <string name="slot_morning">Morning 7–9 AM</string>
+    <string name="slot_evening">Evening 5–7 PM</string>
+    <string name="confirm_order_cta">Place Order • %1$s</string>
+    <string name="no_search_results">No items match \"%1$s\"</string>
+    <string name="slot_morning_late">Morning 9–11 AM</string>
+    <string name="delivery_address_label">Delivery Address</string>
+    <string name="delivery_address_hint">Flat / House no, Street, Area</string>
+    <string name="out_of_stock_label">Out of stock</string>
+    <string name="in_stock_label">In stock</string>
+
+    <!-- Phase 3: Orders, Reorder, Rating & Recurring -->
+    <string name="orders_tab_list">My Orders</string>
+    <string name="orders_tab_recurring">Recurring</string>
+    <string name="no_orders_title">No orders yet</string>
+    <string name="no_orders_subtitle">Add water cans or essentials from Shop to track deliveries here.</string>
+    <string name="browse_shop_cta">Browse Shop</string>
+    <string name="reorder_cta">Reorder</string>
+    <string name="reordered_toast">Added items to cart</string>
+    <string name="cancel_order_cta">Cancel</string>
+    <string name="rate_delivery_label">Rate delivery</string>
+    <string name="no_recurring_title">No recurring plans</string>
+    <string name="no_recurring_subtitle">Set a repeating delivery like 5 cans every Monday and never run dry.</string>
+    <string name="create_plan_cta">Create Plan</string>
+    <string name="edit_plan_cta">Edit</string>
+    <string name="skip_next_cta">Skip Next</string>
+    <string name="unskip_next_cta">Skipped Next</string>
+    <string name="pause_7_days">Pause 7d</string>
+    <string name="delete_plan_cta">Delete</string>
+    <string name="plan_editor_title">Recurring Schedule</string>
+    <string name="select_product_label">Product</string>
+    <string name="quantity_label">Quantity</string>
+    <string name="repeat_day_label">Repeat Day</string>
+    <string name="day_monday">Every Monday</string>
+    <string name="day_wednesday">Every Wednesday</string>
+    <string name="day_saturday">Every Saturday</string>
+    <string name="save_plan_cta">Save Schedule</string>
+
+    <!-- Phase 3: Profile, OTP, Shop Join, Ledger & Empty Cans -->
+    <string name="profile_guest_name">Set up your profile</string>
+    <string name="profile_phone_not_verified">Phone not verified</string>
+    <string name="profile_phone_verified">Verified</string>
+    <string name="edit_profile_cta">Edit Details</string>
+    <string name="verify_phone_cta">Verify Phone OTP</string>
+    <string name="join_shop_cta">Join Shop</string>
+    <string name="join_shop_title">Connect to a Shop</string>
+    <string name="shop_code_hint">Enter shop code (e.g. MAHESH20)</string>
+    <string name="connect_cta">Connect</string>
+    <string name="shop_connected_toast">Connected to %1$s</string>
+    <string name="otp_sheet_title">Phone Login (OTP)</string>
+    <string name="full_name_label">Full Name</string>
+    <string name="phone_number_label">Phone Number</string>
+    <string name="send_otp_cta">Send OTP</string>
+    <string name="enter_otp_label">Enter 4-digit OTP (demo: 1234)</string>
+    <string name="verify_save_cta">Verify &amp; Save</string>
+    <string name="ledger_title">Ledger &amp; Bills</string>
+    <string name="no_ledger_title">All settled</string>
+    <string name="no_ledger_subtitle">Credit bills and payments will appear here.</string>
+    <string name="empty_can_balance_title">Empty Can Balance</string>
+    <string name="cans_with_me_label">With you</string>
+    <string name="cans_returned_label">Returned</string>
+    <string name="deposit_held_label">Deposit</string>
+    <string name="notifications_pref_title">Delivery reminders</string>
+    <string name="notifications_pref_sub">Remind me before scheduled deliveries</string>
+
+    <!-- Weekly Pass & Live Order -->
+    <string name="active_pass_badge">ACTIVE</string>
+    <string name="paused_pass_badge">PAUSED</string>
+    <string name="setup_pass_badge">PASS</string>
+    <string name="setup_pass_cta">Set up</string>
+    <string name="pause_label">Pause</string>
+    <string name="resume_label">Resume</string>
+    <string name="next_delivery_title">Active Order</string>
+    <string name="driver_label">Delivery partner: %1$s</string>
+    <string name="order_placed_toast">Order %1$s placed</string>
+    <string name="pass_created_toast">Weekly Water Pass activated</string>
+    <string name="weekly_plan_banner_title">Weekly Water Pass</string>
+    <string name="weekly_plan_banner_subtitle">Auto-deliver 5 cans every Monday</string>
+
+    <!-- Order Statuses -->
+    <string name="status_placed">Placed</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_out_for_delivery">On the way</string>
+    <string name="status_delivered">Delivered</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <!-- Common States -->
+    <string name="state_loading">Loading your shop…</string>
+    <string name="state_empty_title">Nothing here yet</string>
+    <string name="state_empty_subtitle">New orders and items will appear right here.</string>
+    <string name="state_error_title">Something went wrong</string>
+    <string name="state_error_subtitle">We could not load this screen. Please try again.</string>
+    <string name="state_offline_title">You are offline</string>
+    <string name="state_offline_subtitle">Showing saved data. Changes will sync when network returns.</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_continue">Continue</string>
+
+    <!-- Demo State Bar -->
+    <string name="demo_state_content">Content</string>
+    <string name="demo_state_loading">Loading</string>
+    <string name="demo_state_empty">Empty</string>
+    <string name="demo_state_error">Error</string>
+    <string name="demo_state_offline">Offline</string>
+
+    <!-- Placeholder Phase Preview Copy -->
+    <string name="phase2_foundation_ready">Ready to Set Up</string>
+    <string name="phase2_foundation_subtitle">Fresh workspace for %1$s.</string>
+    <string name="open_in_next_phase">Full %1$s flow comes in the next phase</string>
+    <string name="no_deliveries_yet">No deliveries queued yet. Place an order from Customer view to see it here.</string>
+
+    <!-- Phase 4: Delivery Partner -->
+    <string name="delivery_offline_toggle">Offline simulation</string>
+    <string name="delivery_offline_banner">Offline mode • %1$d delivery queued to sync</string>
+    <string name="sync_now_cta">Sync Now</string>
+    <string name="pending_sync_badge">Pending Sync</string>
+    <string name="call_customer_cta">Call</string>
+    <string name="map_directions_cta">Map</string>
+    <string name="mark_delivered_cta">Mark Delivered</string>
+    <string name="empty_cans_returned_label">Empty cans collected back</string>
+    <string name="cash_collected_label">Cash collected (INR)</string>
+    <string name="confirm_delivery_cta">Complete Delivery</string>
+    <string name="delivered_toast">Delivery completed &amp; synced</string>
+    <string name="queued_offline_toast">Saved offline. Tap Sync when network returns</string>
+    <string name="daily_summary_title">Today’s Delivery Summary</string>
+    <string name="summary_completed_count">Completed</string>
+    <string name="summary_pending_count">Remaining</string>
+    <string name="summary_cash_collected">Cash collected</string>
+    <string name="summary_cans_collected">Empty cans back</string>
+
+    <!-- Phase 4: Owner Operations -->
+    <string name="trial_banner_label">%1$s • %2$d days left</string>
+    <string name="kpi_today_orders">Orders</string>
+    <string name="kpi_revenue">Revenue</string>
+    <string name="kpi_low_stock">Low stock</string>
+    <string name="kpi_expiry_alerts">Expiry alerts</string>
+    <string name="kpi_pending_dues">Pending dues</string>
+    <string name="reports_profit_title">Revenue &amp; Profit Snapshot</string>
+    <string name="expenses_total_label">Expenses</string>
+    <string name="net_profit_label">Net estimate</string>
+    <string name="shop_settings_cta">Shop Settings &amp; QR</string>
+    <string name="reports_cta">Profit &amp; Reports</string>
+    <string name="orders_board_tab">Orders Board</string>
+    <string name="load_sheet_tab">Daily Load Sheet</string>
+    <string name="assign_driver_label">Assign Partner</string>
+    <string name="advance_status_confirm">Confirm Order</string>
+    <string name="advance_status_dispatch">Dispatch</string>
+    <string name="load_sheet_subtitle">Total cans &amp; items grouped by delivery area</string>
+    <string name="customers_directory_tab">Customers</string>
+    <string name="month_end_billing_tab">Month-End Bills</string>
+    <string name="add_customer_cta">+ Add Customer</string>
+    <string name="record_payment_cta">Record Payment</string>
+    <string name="payment_recorded_toast">Payment recorded</string>
+    <string name="share_bill_cta">Send WhatsApp Bill</string>
+    <string name="amount_inr_label">Amount (INR)</string>
+    <string name="payment_channel_cash">Cash</string>
+    <string name="payment_channel_upi">UPI</string>
+    <string name="stock_products_tab">Products</string>
+    <string name="stock_batches_tab">Batches</string>
+    <string name="stock_expenses_tab">Expenses</string>
+    <string name="add_product_cta">+ Add Product</string>
+    <string name="add_batch_cta">+ Stock Batch</string>
+    <string name="add_expense_cta">+ Add Expense</string>
+    <string name="low_stock_chip">Low Stock</string>
+    <string name="expiring_soon_chip">Expiring %1$dd</string>
+    <string name="shop_qr_title">Shop Invite QR &amp; Code</string>
+    <string name="share_invite_cta">Share Invite Link</string>
+    <string name="staff_team_title">Delivery Staff</string>
+    <string name="add_staff_cta">Add Staff</string>
+    <string name="shop_details_saved_toast">Shop settings saved</string>
+
+    <!-- Phase 5: Onboarding, Trial, Plans & Read-Only Mode -->
+    <string name="owner_signup_title">Owner Account</string>
+    <string name="owner_signup_subtitle">Start your 14-day free trial — no card required.</string>
+    <string name="owner_email_label">Work Email</string>
+    <string name="create_owner_account_cta">Continue with Email</string>
+    <string name="signed_in_as_label">Signed in as %1$s</string>
+    <string name="setup_wizard_title">Shop Setup Wizard</string>
+    <string name="setup_wizard_step_label">Step %1$d of 3</string>
+    <string name="delivery_areas_label">Delivery Areas (comma-separated)</string>
+    <string name="delivery_areas_hint">Anna Nagar, Kilpauk, Mogappair</string>
+    <string name="save_shop_wizard_cta">Save &amp; Continue</string>
+    <string name="launch_owner_dashboard_cta">Open Owner Dashboard</string>
+    <string name="onboarding_checklist_title">Launch Checklist (%1$d/%2$d)</string>
+    <string name="plans_title">Subscription Plans</string>
+    <string name="billing_monthly_label">Monthly</string>
+    <string name="billing_annual_label">Annual (2 mo free)</string>
+    <string name="early_bird_badge">EARLY BIRD</string>
+    <string name="popular_badge">MOST POPULAR</string>
+    <string name="choose_plan_cta">Upgrade to %1$s</string>
+    <string name="razorpay_mock_title">Razorpay Checkout (Test)</string>
+    <string name="plan_subtotal_label">Plan Subtotal</string>
+    <string name="gst_18_label">GST (18%)</string>
+    <string name="total_payable_label">Total Payable</string>
+    <string name="pay_now_mock_cta">Simulate Payment Success</string>
+    <string name="plan_upgraded_toast">Upgraded to %1$s</string>
+    <string name="read_only_toggle_label">Simulate Trial Expired (Read-Only)</string>
+    <string name="read_only_banner_title">Trial Ended • Read-Only Mode</string>
+    <string name="read_only_banner_sub">All shop data is safe. Upgrade a plan to resume creating &amp; editing.</string>
+    <string name="upgrade_now_cta">Upgrade Plan</string>
+
+    <!-- Refinement: Localized Form Labels & Metadata -->
+    <string name="field_shop_name_en">Shop Name (EN)</string>
+    <string name="field_shop_name_ta">Shop Name (TA)</string>
+    <string name="field_area">Area</string>
+    <string name="field_name_en">Name (EN)</string>
+    <string name="field_name_ta">Name (TA)</string>
+    <string name="field_unit_en">Unit (EN)</string>
+    <string name="field_unit_ta">Unit (TA)</string>
+    <string name="field_price_inr">Price (₹)</string>
+    <string name="field_stock">Stock</string>
+    <string name="field_min_stock">Min</string>
+    <string name="field_batch_code">Batch Code</string>
+    <string name="field_days_to_expiry">Days to Expiry</string>
+    <string name="field_expiry_date">Expiry Date</string>
+    <string name="field_category">Category</string>
+    <string name="field_note">Note</string>
+    <string name="by_area_label">By Area</string>
+    <string name="consumables_label">Consumables</string>
+    <string name="back_cta">Back</string>
+    <string name="orders_count_badge">%1$d orders</string>
+    <string name="active_count_label">%1$d active</string>
+    <string name="products_ready_label">%1$d products ready</string>
+    <string name="stock_count_format">Stock: %1$d</string>
+    <string name="qty_exp_format">Qty: %1$d • Exp: %2$s</string>
+    <string name="cans_returned_summary">%1$d cans back</string>
+    <string name="ledger_items_summary">%1$d ledger items • %2$d empty cans</string>
+    <string name="per_month_suffix">/mo</string>
+    <string name="per_year_suffix">/yr</string>
+    <string name="stock_short_days">%1$dd</string>
+
+    <!-- Section 1: Security Auth & Step-Up -->
+    <string name="biometric_stepup_title">Confirm it’s you</string>
+    <string name="biometric_stepup_sub">Verify fingerprint or device lock to save sensitive changes</string>
+    <string name="biometric_failed_toast">Verification required to proceed</string>
+    <string name="logout_cta">Sign Out</string>
+    <string name="logged_out_toast">Signed out securely</string>
+
+    <!-- Energetic Zepto-Style Home Polish -->
+    <string name="eta_15_mins">15 mins</string>
+    <string name="badge_chilled_ro">CHILLED RO</string>
+    <string name="badge_bestseller">BESTSELLER</string>
+    <string name="badge_value_pack">VALUE PACK</string>
+    <string name="badge_fresh_pure">PURE &amp; FRESH</string>
+    <string name="quick_picks_title">Quick Picks</string>
+    <string name="quick_flash_can">1-Tap 20L Can</string>
+    <string name="quick_weekly_pass">Weekly Pass</string>
+    <string name="quick_kitchen_combo">Kitchen Staples</string>
+    <string name="hydration_meter_title">Your NearFlow Meter</string>
+
+    <!-- Zepto-Style Checkout Window -->
+    <string name="checkout_eta_banner">Arriving in 15 mins • Express</string>
+    <string name="free_delivery_tag">FREE DELIVERY</string>
+    <string name="delivering_to_label">Delivering to</string>
+    <string name="change_cta">Edit</string>
+    <string name="done_cta">Done</string>
+    <string name="cart_review_items_title">Review items (%1$d)</string>
+    <string name="last_minute_addons_title">Before you checkout</string>
+    <string name="last_minute_addons_sub">1-tap quick essentials</string>
+    <string name="pay_cod_sub">Cash or UPI on arrival</string>
+    <string name="pay_credit_sub">Add to monthly shop ledger</string>
+    <string name="bill_details_title">Bill Details</string>
+    <string name="item_total_label">Item Total</string>
+    <string name="delivery_fee_label">Delivery Fee</string>
+    <string name="free_label">FREE</string>
+    <string name="handling_fee_label">Can Deposit &amp; Handling</string>
+    <string name="to_pay_label">To Pay</string>
+    <string name="savings_banner_text">₹25 saved with FREE express doorstep delivery</string>
+    <string name="checkout_note_non_gst">Simple itemized non-GST shop bill</string>
+
+    <!-- Zepto-Style Dual Login/Signup & Merged Owner Flows -->
+    <string name="login_cta">Login</string>
+    <string name="login_signup_cta">Login / Sign Up</string>
+    <string name="auth_hero_title_customer">Fresh water &amp; staples in 15 mins</string>
+    <string name="auth_hero_title_owner">Run your shop effortlessly</string>
+    <string name="auth_hero_subtitle">Login or create an account in seconds</string>
+    <string name="auth_mode_login">Login</string>
+    <string name="auth_mode_signup">Sign Up</string>
+    <string name="auth_continue_otp">Continue • Get OTP</string>
+    <string name="auth_create_account_cta">Create Account &amp; Continue</string>
+    <string name="auth_verify_continue_cta">Verify OTP &amp; Continue</string>
+    <string name="auth_edit_phone">Change</string>
+    <string name="auth_otp_sent_to">OTP sent to +91 %1$s (demo: 1234)</string>
+    <string name="auth_shop_name_label">Shop Name</string>
+    <string name="auth_owner_login_title">Shop Owner Portal</string>
+    <string name="auth_owner_sub">Manage orders, deliveries, credit bills &amp; stock</string>
+    <string name="welcome_user_toast">Welcome to NearFlow!</string>
+    <string name="owner_setup_cta">Shop Setup &amp; Plans</string>
+    <string name="owner_setup_progress_sub">%1$d of %2$d launch steps done</string>
+    <string name="owner_deliveries_cta">Deliveries &amp; Dispatch</string>
+    <string name="owner_deliveries_sub">%1$d pending deliveries</string>
+    <string name="delivery_summary_toggle">Today\'s Summary</string>
+    <string name="switch_role_cta">Switch Account / Mode</string>
+    <string name="guest_browsing_badge">Guest</string>
+    <string name="guest_profile_banner_sub">Sign in to save addresses, track orders &amp; manage empty cans</string>
+    <string name="signed_in_role_customer">Customer Account</string>
+    <string name="signed_in_role_owner">Shop Owner Workspace</string>
+</resources>

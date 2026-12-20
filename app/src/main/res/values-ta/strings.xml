@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NearFlow</string>
+    <string name="brand_slogan">உங்கள் தேவை. எங்கள் சேவை.</string>
+
+    <!-- Language -->
+    <string name="lang_english">English</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_switch_cd">மொழி மாற்றவும்</string>
+    <string name="choose_language_title">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="choose_language_subtitle">சுயவிவரம் அல்லது அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்</string>
+
+    <!-- Zepto/Swiggy Style Header & Search -->
+    <string name="delivery_eta_badge">விரைவு டெலிவரி</string>
+    <string name="greeting_welcome">வணக்கம்</string>
+    <string name="greeting_hello">வணக்கம், %1$s</string>
+    <string name="search_hint">தண்ணீர் கேன், அரிசி, பருப்பு தேடவும்…</string>
+    <string name="search_hint_1">தேடவும் \"20லி RO கேன்\"…</string>
+    <string name="search_hint_2">தேடவும் \"பொன்னி அரிசி\"…</string>
+    <string name="search_hint_3">தேடவும் \"துவரம் பருப்பு\"…</string>
+    <string name="search_hint_4">தேடவும் \"நல்லெண்ணெய்\"…</string>
+    <string name="clear_search_cd">தேடலை அழி</string>
+
+    <!-- Zepto Hero Carousel & Emotional Home Copy -->
+    <string name="hero_1_tag">தூய குடிநீர்</string>
+    <string name="hero_1_title">20லி கேன்கள்\nஉங்கள் வீட்டு வாசலில்</string>
+    <string name="hero_1_cta">ஆர்டர் செய்க</string>
+
+    <string name="hero_2_tag">தானியங்கி பாஸ்</string>
+    <string name="hero_2_title">வாராந்திர பாஸ்\nஎப்போதும் நிறுத்தலாம்</string>
+    <string name="hero_2_cta">பாஸ் அமை</string>
+
+    <string name="hero_3_tag">அன்றாட தேவைகள்</string>
+    <string name="hero_3_title">அரிசி, பருப்பு, எண்ணெய்\nஒரே டெலிவரியில்</string>
+    <string name="hero_3_cta">பொருட்கள் பார்</string>
+
+    <string name="promise_1">வீட்டு வாசல் டெலிவரி</string>
+    <string name="promise_2">காலி கேன் கணக்கு</string>
+    <string name="promise_3">எளிய மாத இறுதி பில்</string>
+
+    <string name="footer_headline">ஒவ்வொரு துளியும்\nசரியான நேரத்தில்.</string>
+    <string name="footer_subline">NearFlow • சென்னையில் அன்புடன் உருவாக்கப்பட்டது</string>
+
+    <!-- Zepto-style Playful In-App Popups -->
+    <string name="dismiss_cd">மூடு</string>
+    <string name="nudge_thirsty_title">தாகமா? தண்ணீர் கேன் வேண்டுமா?</string>
+    <string name="nudge_thirsty_sub">20லி RO கேனை உடனே சேர்க்க தட்டவும்</string>
+    <string name="nudge_thirsty_cta">+ சேர்</string>
+
+    <string name="nudge_staples_title">சமையலுக்கு அரிசி, பருப்பு வேண்டுமா?</string>
+    <string name="nudge_staples_sub">பொன்னி அரிசி, துவரம் பருப்பு பார்க்கவும்</string>
+    <string name="nudge_staples_cta">அரிசி பார்</string>
+
+    <string name="nudge_pass_title">திங்கள் தோறும் கேன் மறக்காதீர்</string>
+    <string name="nudge_pass_sub">ஒரே தட்டில் வாராந்திர பாஸ் அமைக்கவும்</string>
+    <string name="nudge_pass_cta">பாஸ் அமை</string>
+    <string name="notifications_cd">அறிவிப்புகள்</string>
+    <string name="role_switcher_label">பயன்முறை மாற்று</string>
+    <string name="demo_sheet_title">கணக்கு &amp; பணியிடம்</string>
+
+    <!-- Roles -->
+    <string name="role_customer">வாடிக்கையாளர்</string>
+    <string name="role_delivery">டெலிவரி</string>
+    <string name="role_owner">உரிமையாளர்</string>
+    <string name="role_onboarding">புதிய பதிவு</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_shop">கடை</string>
+    <string name="nav_orders">ஆர்டர்கள்</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+    <string name="nav_deliveries">டெலிவரிகள்</string>
+    <string name="nav_summary">சுருக்கம்</string>
+    <string name="nav_dashboard">டாஷ்போர்டு</string>
+    <string name="nav_customers">வாடிக்கையாளர்கள்</string>
+    <string name="nav_inventory">சரக்கு</string>
+    <string name="nav_billing">பில்லிங்</string>
+
+    <!-- Compact Stats Strip -->
+    <string name="stat_cans">இந்த மாதம்</string>
+    <string name="stat_due">மீதம்</string>
+    <string name="stat_empty">காலி கேன்</string>
+    <string name="cans_count_unit">%1$d கேன்</string>
+
+    <!-- Storefront Grid, Cart & Checkout -->
+    <string name="section_catalogue_title">தினசரி பொருட்கள்</string>
+    <string name="shop_products_count">%1$d பொருட்கள்</string>
+    <string name="filter_all">அனைத்தும்</string>
+    <string name="add_button">சேர்</string>
+    <string name="cart_items_format">%1$d பொருள் • %2$s</string>
+    <string name="view_cart_cta">ஆர்டர் செய்</string>
+    <string name="checkout_title">ஆர்டரை உறுதி செய்க</string>
+    <string name="payment_method_label">பணம் செலுத்தும் முறை</string>
+    <string name="payment_cod">டெலிவரியில் ரொக்கம்</string>
+    <string name="payment_credit">மாத இறுதி கடன்</string>
+    <string name="delivery_slot_label">டெலிவரி நேரம்</string>
+    <string name="slot_morning">காலை 7–9 மணி</string>
+    <string name="slot_evening">மாலை 5–7 மணி</string>
+    <string name="confirm_order_cta">ஆர்டர் உறுதி • %1$s</string>
+    <string name="no_search_results">\"%1$s\" பொருள் இல்லை</string>
+    <string name="slot_morning_late">காலை 9–11 மணி</string>
+    <string name="delivery_address_label">டெலிவரி முகவரி</string>
+    <string name="delivery_address_hint">வீடு / ஃப்ளாட் எண், தெரு, பகுதி</string>
+    <string name="out_of_stock_label">இருப்பு இல்லை</string>
+    <string name="in_stock_label">கையிருப்பில்</string>
+
+    <!-- Phase 3: Orders, Reorder, Rating & Recurring -->
+    <string name="orders_tab_list">ஆர்டர்கள்</string>
+    <string name="orders_tab_recurring">தொடர் பாஸ்</string>
+    <string name="no_orders_title">இன்னும் ஆர்டர்கள் இல்லை</string>
+    <string name="no_orders_subtitle">கடையிலிருந்து தண்ணீர் கேன் அல்லது பொருட்களை ஆர்டர் செய்க.</string>
+    <string name="browse_shop_cta">கடைக்குச் செல்</string>
+    <string name="reorder_cta">மீண்டும் ஆர்டர்</string>
+    <string name="reordered_toast">பொருட்கள் கார்ட்டில் சேர்க்கப்பட்டன</string>
+    <string name="cancel_order_cta">ரத்து செய்</string>
+    <string name="rate_delivery_label">மதிப்பீடு</string>
+    <string name="no_recurring_title">தொடர் திட்டம் இல்லை</string>
+    <string name="no_recurring_subtitle">திங்கள் தோறும் 5 கேன் போல் தொடர் டெலிவரி அமைக்கவும்.</string>
+    <string name="create_plan_cta">திட்டம் அமை</string>
+    <string name="edit_plan_cta">மாற்று</string>
+    <string name="skip_next_cta">அடுத்ததைத் தவிர்</string>
+    <string name="unskip_next_cta">அடுத்தது தவிர்ப்பு</string>
+    <string name="pause_7_days">7 நாள் நிறுத்து</string>
+    <string name="delete_plan_cta">நீக்கு</string>
+    <string name="plan_editor_title">தொடர் டெலிவரி அட்டவணை</string>
+    <string name="select_product_label">பொருள்</string>
+    <string name="quantity_label">எண்ணிக்கை</string>
+    <string name="repeat_day_label">நாள்</string>
+    <string name="day_monday">திங்கள் தோறும்</string>
+    <string name="day_wednesday">புதன் தோறும்</string>
+    <string name="day_saturday">சனி தோறும்</string>
+    <string name="save_plan_cta">சேமி</string>
+
+    <!-- Phase 3: Profile, OTP, Shop Join, Ledger & Empty Cans -->
+    <string name="profile_guest_name">சுயவிவரத்தை அமைக்கவும்</string>
+    <string name="profile_phone_not_verified">எண் சரிபார்க்கப்படவில்லை</string>
+    <string name="profile_phone_verified">சரிபார்க்கப்பட்டது</string>
+    <string name="edit_profile_cta">விவரம் மாற்று</string>
+    <string name="verify_phone_cta">போன் OTP சரிபார்</string>
+    <string name="join_shop_cta">கடையில் சேர்</string>
+    <string name="join_shop_title">கடையுடன் இணைக</string>
+    <string name="shop_code_hint">கடை குறியீடு (எ.கா. MAHESH20)</string>
+    <string name="connect_cta">இணை</string>
+    <string name="shop_connected_toast">%1$s உடன் இணைக்கப்பட்டது</string>
+    <string name="otp_sheet_title">போன் உள்நுழைவு (OTP)</string>
+    <string name="full_name_label">பெயர்</string>
+    <string name="phone_number_label">மொபைல் எண்</string>
+    <string name="send_otp_cta">OTP அனுப்பு</string>
+    <string name="enter_otp_label">4-இலக்க OTP (மாதிரி: 1234)</string>
+    <string name="verify_save_cta">சரிபார்த்து சேமி</string>
+    <string name="ledger_title">கணக்கு &amp; பில்கள்</string>
+    <string name="no_ledger_title">நிலுவை இல்லை</string>
+    <string name="no_ledger_subtitle">கடன் பில்கள் மற்றும் பணப் பரிவர்த்தனைகள் இங்கே வரும்.</string>
+    <string name="empty_can_balance_title">காலி கேன் கணக்கு</string>
+    <string name="cans_with_me_label">உங்களிடம்</string>
+    <string name="cans_returned_label">திருப்பியது</string>
+    <string name="deposit_held_label">டெபாசிட்</string>
+    <string name="notifications_pref_title">டெலிவரி நினைவூட்டல்கள்</string>
+    <string name="notifications_pref_sub">டெலிவரிக்கு முன் நினைவூட்டல் அனுப்பு</string>
+
+    <!-- Weekly Pass & Live Order -->
+    <string name="active_pass_badge">செயலில்</string>
+    <string name="paused_pass_badge">நிறுத்தம்</string>
+    <string name="setup_pass_badge">பாஸ்</string>
+    <string name="setup_pass_cta">அமைக்கவும்</string>
+    <string name="pause_label">நிறுத்து</string>
+    <string name="resume_label">தொடர்</string>
+    <string name="next_delivery_title">செயலில் உள்ள ஆர்டர்</string>
+    <string name="driver_label">டெலிவரி: %1$s</string>
+    <string name="order_placed_toast">ஆர்டர் %1$s பதிவானது</string>
+    <string name="pass_created_toast">வாராந்திர தண்ணீர் பாஸ் இயக்கப்பட்டது</string>
+    <string name="weekly_plan_banner_title">வாராந்திர தண்ணீர் பாஸ்</string>
+    <string name="weekly_plan_banner_subtitle">திங்கள் தோறும் 5 கேன்கள் தானாக வரும்</string>
+
+    <!-- Order Statuses -->
+    <string name="status_placed">பதிவானது</string>
+    <string name="status_confirmed">உறுதியானது</string>
+    <string name="status_out_for_delivery">வழியில்</string>
+    <string name="status_delivered">வழங்கப்பட்டது</string>
+    <string name="status_cancelled">ரத்து</string>
+
+    <!-- Common States -->
+    <string name="state_loading">கடை விவரங்கள் ஏற்றப்படுகிறது…</string>
+    <string name="state_empty_title">இங்கே இன்னும் எதுவும் இல்லை</string>
+    <string name="state_empty_subtitle">புதிய ஆர்டர்கள் மற்றும் பொருட்கள் இங்கே காண்பிக்கப்படும்.</string>
+    <string name="state_error_title">ஏதோ தவறு நடந்துவிட்டது</string>
+    <string name="state_error_subtitle">இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="state_offline_title">இணைய இணைப்பு இல்லை</string>
+    <string name="state_offline_subtitle">சேமித்த தரவு காட்டப்படுகிறது. இணையம் வந்தவுடன் புதுப்பிக்கப்படும்.</string>
+    <string name="action_retry">மீண்டும் முயற்சி</string>
+    <string name="action_continue">தொடரவும்</string>
+
+    <!-- Demo State Bar -->
+    <string name="demo_state_content">தரவு</string>
+    <string name="demo_state_loading">ஏற்றம்</string>
+    <string name="demo_state_empty">காலி</string>
+    <string name="demo_state_error">பிழை</string>
+    <string name="demo_state_offline">ஆஃப்லைன்</string>
+
+    <!-- Placeholder Phase Preview Copy -->
+    <string name="phase2_foundation_ready">அமைக்கத் தயார்</string>
+    <string name="phase2_foundation_subtitle">%1$s புதிய கணக்கு.</string>
+    <string name="open_in_next_phase">முழு %1$s பக்கம் அடுத்த கட்டத்தில் சேர்க்கப்படும்</string>
+    <string name="no_deliveries_yet">இன்னும் டெலிவரிகள் இல்லை. முதலில் ஆர்டர் செய்யவும்.</string>
+
+    <!-- Phase 4: Delivery Partner -->
+    <string name="delivery_offline_toggle">ஆஃப்லைன் சோதனை</string>
+    <string name="delivery_offline_banner">ஆஃப்லைன் • %1$d டெலிவரி சிங்க் ஆக காத்திருக்கிறது</string>
+    <string name="sync_now_cta">சிங்க் செய்க</string>
+    <string name="pending_sync_badge">சிங்க் காத்திருப்பு</string>
+    <string name="call_customer_cta">அழை</string>
+    <string name="map_directions_cta">வழி</string>
+    <string name="mark_delivered_cta">வழங்கியது</string>
+    <string name="empty_cans_returned_label">திரும்பப் பெற்ற காலி கேன்கள்</string>
+    <string name="cash_collected_label">வசூலித்த பணம் (₹)</string>
+    <string name="confirm_delivery_cta">டெலிவரியை முடி</string>
+    <string name="delivered_toast">டெலிவரி முடிந்து பதிவானது</string>
+    <string name="queued_offline_toast">ஆஃப்லைனில் சேமிக்கப்பட்டது. சிங்க் செய்யவும்</string>
+    <string name="daily_summary_title">இன்றைய டெலிவரி சுருக்கம்</string>
+    <string name="summary_completed_count">முடிந்தவை</string>
+    <string name="summary_pending_count">மீதமுள்ளவை</string>
+    <string name="summary_cash_collected">பணம் வசூல்</string>
+    <string name="summary_cans_collected">காலி கேன்கள்</string>
+
+    <!-- Phase 4: Owner Operations -->
+    <string name="trial_banner_label">%1$s • %2$d நாட்கள் மீதம்</string>
+    <string name="kpi_today_orders">ஆர்டர்கள்</string>
+    <string name="kpi_revenue">வருமானம்</string>
+    <string name="kpi_low_stock">குறைந்த சரக்கு</string>
+    <string name="kpi_expiry_alerts">காலாவதி எச்சரிக்கை</string>
+    <string name="kpi_pending_dues">நிலுவைத் தொகை</string>
+    <string name="reports_profit_title">வருமானம் &amp; லாப அறிக்கை</string>
+    <string name="expenses_total_label">செலவுகள்</string>
+    <string name="net_profit_label">நிகர மதிப்பீடு</string>
+    <string name="shop_settings_cta">கடை அமைப்புகள் &amp; QR</string>
+    <string name="reports_cta">லாப அறிக்கைகள்</string>
+    <string name="orders_board_tab">ஆர்டர்கள்</string>
+    <string name="load_sheet_tab">தினசரி லோட் ஷீட்</string>
+    <string name="assign_driver_label">பணியாளர் நியமனம்</string>
+    <string name="advance_status_confirm">உறுதி செய்</string>
+    <string name="advance_status_dispatch">அனுப்பு</string>
+    <string name="load_sheet_subtitle">பகுதி வாரியாக மொத்த கேன்கள் &amp; பொருட்கள்</string>
+    <string name="customers_directory_tab">வாடிக்கையாளர்கள்</string>
+    <string name="month_end_billing_tab">மாத இறுதி பில்கள்</string>
+    <string name="add_customer_cta">+ வாடிக்கையாளர் சேர்</string>
+    <string name="record_payment_cta">பணம் பதிவு செய்</string>
+    <string name="payment_recorded_toast">பணம் பதிவானது</string>
+    <string name="share_bill_cta">வாட்ஸ்அப் பில் அனுப்பு</string>
+    <string name="amount_inr_label">தொகை (₹)</string>
+    <string name="payment_channel_cash">ரொக்கம்</string>
+    <string name="payment_channel_upi">UPI</string>
+    <string name="stock_products_tab">பொருட்கள்</string>
+    <string name="stock_batches_tab">பேட்ச்கள்</string>
+    <string name="stock_expenses_tab">செலவுகள்</string>
+    <string name="add_product_cta">+ பொருள் சேர்</string>
+    <string name="add_batch_cta">+ ஸ்டாக் பேட்ச்</string>
+    <string name="add_expense_cta">+ செலவு சேர்</string>
+    <string name="low_stock_chip">குறைவான ஸ்டாக்</string>
+    <string name="expiring_soon_chip">%1$d நாளில் காலாவதி</string>
+    <string name="shop_qr_title">கடை அழைப்பு QR &amp; குறியீடு</string>
+    <string name="share_invite_cta">அழைப்பு லிங்க் பகிர்</string>
+    <string name="staff_team_title">டெலிவரி பணியாளர்கள்</string>
+    <string name="add_staff_cta">பணியாளர் சேர்</string>
+    <string name="shop_details_saved_toast">கடை விவரங்கள் சேமிக்கப்பட்டன</string>
+
+    <!-- Phase 5: Onboarding, Trial, Plans & Read-Only Mode -->
+    <string name="owner_signup_title">உரிமையாளர் கணக்கு</string>
+    <string name="owner_signup_subtitle">14 நாள் இலவச சோதனையைத் தொடங்குங்கள் — கார்டு தேவையில்லை.</string>
+    <string name="owner_email_label">மின்னஞ்சல் (Email)</string>
+    <string name="create_owner_account_cta">மின்னஞ்சல் மூலம் தொடரவும்</string>
+    <string name="signed_in_as_label">கணக்கு: %1$s</string>
+    <string name="setup_wizard_title">கடை அமைப்பு வழிகாட்டி</string>
+    <string name="setup_wizard_step_label">படி %1$d / 3</string>
+    <string name="delivery_areas_label">டெலிவரி பகுதிகள் (கமா மூலம் பிரிக்கவும்)</string>
+    <string name="delivery_areas_hint">அண்ணா நகர், கீழ்ப்பாக்கம்</string>
+    <string name="save_shop_wizard_cta">சேமித்து தொடரவும்</string>
+    <string name="launch_owner_dashboard_cta">உரிமையாளர் பக்கத்தைத் திற</string>
+    <string name="onboarding_checklist_title">தொடக்க பட்டியல் (%1$d/%2$d)</string>
+    <string name="plans_title">சந்தா திட்டங்கள்</string>
+    <string name="billing_monthly_label">மாதாந்திரம்</string>
+    <string name="billing_annual_label">ஆண்டு (2 மாதம் இலவசம்)</string>
+    <string name="early_bird_badge">சிறப்புச் சலுகை</string>
+    <string name="popular_badge">பிரபலம்</string>
+    <string name="choose_plan_cta">%1$s-க்கு மேம்படுத்து</string>
+    <string name="razorpay_mock_title">Razorpay கட்டணம் (சோதனை)</string>
+    <string name="plan_subtotal_label">திட்டக் கட்டணம்</string>
+    <string name="gst_18_label">GST (18%)</string>
+    <string name="total_payable_label">மொத்தத் தொகை</string>
+    <string name="pay_now_mock_cta">கட்டணத்தை வெற்றிகரமாக முடி</string>
+    <string name="plan_upgraded_toast">%1$s திட்டம் செயல்படுத்தப்பட்டது</string>
+    <string name="read_only_toggle_label">சோதனை முடிந்த நிலை (Read-Only)</string>
+    <string name="read_only_banner_title">சோதனை முடிந்தது • வாசிப்பு நிலை</string>
+    <string name="read_only_banner_sub">உங்கள் தரவு பாதுகாப்பாக உள்ளது. திருத்த திட்டத்தை மேம்படுத்தவும்.</string>
+    <string name="upgrade_now_cta">மேம்படுத்து</string>
+
+    <!-- Refinement: Localized Form Labels & Metadata -->
+    <string name="field_shop_name_en">கடை பெயர் (EN)</string>
+    <string name="field_shop_name_ta">கடை பெயர் (TA)</string>
+    <string name="field_area">பகுதி</string>
+    <string name="field_name_en">பெயர் (EN)</string>
+    <string name="field_name_ta">பெயர் (TA)</string>
+    <string name="field_unit_en">அளவு (EN)</string>
+    <string name="field_unit_ta">அளவு (TA)</string>
+    <string name="field_price_inr">விலை (₹)</string>
+    <string name="field_stock">ஸ்டாக்</string>
+    <string name="field_min_stock">குறைந்த அளவு</string>
+    <string name="field_batch_code">பேட்ச் எண்</string>
+    <string name="field_days_to_expiry">காலாவதி நாட்கள்</string>
+    <string name="field_expiry_date">காலாவதி தேதி</string>
+    <string name="field_category">வகை</string>
+    <string name="field_note">குறிப்பு</string>
+    <string name="by_area_label">பகுதி வாரியாக</string>
+    <string name="consumables_label">உபயோகப் பொருட்கள்</string>
+    <string name="back_cta">பின்</string>
+    <string name="orders_count_badge">%1$d ஆர்டர்கள்</string>
+    <string name="active_count_label">%1$d செயலில்</string>
+    <string name="products_ready_label">%1$d பொருட்கள் தயார்</string>
+    <string name="stock_count_format">ஸ்டாக்: %1$d</string>
+    <string name="qty_exp_format">அளவு: %1$d • காலாவதி: %2$s</string>
+    <string name="cans_returned_summary">%1$d காலி கேன்கள்</string>
+    <string name="ledger_items_summary">%1$d பதிவுகள் • %2$d காலி கேன்கள்</string>
+    <string name="per_month_suffix">/மாதம்</string>
+    <string name="per_year_suffix">/ஆண்டு</string>
+    <string name="stock_short_days">%1$dநா</string>
+
+    <!-- Section 1: Security Auth & Step-Up -->
+    <string name="biometric_stepup_title">உங்கள் அடையாளத்தை உறுதிசெய்யவும்</string>
+    <string name="biometric_stepup_sub">முக்கிய மாற்றங்களைச் சேமிக்க கைரேகை அல்லது திரை பூட்டைப் பயன்படுத்தவும்</string>
+    <string name="biometric_failed_toast">தொடர சரிபார்ப்பு தேவை</string>
+    <string name="logout_cta">வெளியேறு</string>
+    <string name="logged_out_toast">பாதுகாப்பாக வெளியேறினீர்கள்</string>
+
+    <!-- Energetic Zepto-Style Home Polish -->
+    <string name="eta_15_mins">15 நிமிடம்</string>
+    <string name="badge_chilled_ro">குளிர்ந்த RO</string>
+    <string name="badge_bestseller">அதிக விற்பனை</string>
+    <string name="badge_value_pack">சிறப்பு பேக்</string>
+    <string name="badge_fresh_pure">தூய தரம்</string>
+    <string name="quick_picks_title">விரைவுத் தேர்வுகள்</string>
+    <string name="quick_flash_can">1-Tap 20லி கேன்</string>
+    <string name="quick_weekly_pass">வாராந்திர பாஸ்</string>
+    <string name="quick_kitchen_combo">சமையல் பொருட்கள்</string>
+    <string name="hydration_meter_title">உங்கள் NearFlow கணக்கு</string>
+
+    <!-- Zepto-Style Checkout Window -->
+    <string name="checkout_eta_banner">15 நிமிடத்தில் டெலிவரி • விரைவு</string>
+    <string name="free_delivery_tag">இலவச டெலிவரி</string>
+    <string name="delivering_to_label">டெலிவரி முகவரி</string>
+    <string name="change_cta">மாற்று</string>
+    <string name="done_cta">முடிந்தது</string>
+    <string name="cart_review_items_title">பொருட்கள் (%1$d)</string>
+    <string name="last_minute_addons_title">ஆர்டர் முன் சேர்க்க</string>
+    <string name="last_minute_addons_sub">1-தட்டல் அத்தியாவசியங்கள்</string>
+    <string name="pay_cod_sub">வந்ததும் ரொக்கம் அல்லது UPI</string>
+    <string name="pay_credit_sub">மாதாந்திர கடை கணக்கில் சேர்</string>
+    <string name="bill_details_title">பில் விவரம்</string>
+    <string name="item_total_label">பொருட்கள் மொத்தம்</string>
+    <string name="delivery_fee_label">டெலிவரி கட்டணம்</string>
+    <string name="free_label">இலவசம்</string>
+    <string name="handling_fee_label">கேன் வைப்பு &amp; கையாளுதல்</string>
+    <string name="to_pay_label">செலுத்த வேண்டியது</string>
+    <string name="savings_banner_text">இலவச விரைவு டெலிவரியில் ₹25 சேமிப்பு!</string>
+    <string name="checkout_note_non_gst">எளிய GST இல்லாத கடை பில்</string>
+
+    <!-- Zepto-Style Dual Login/Signup & Merged Owner Flows -->
+    <string name="login_cta">உள்நுழை</string>
+    <string name="login_signup_cta">உள்நுழை / பதிவு செய்</string>
+    <string name="auth_hero_title_customer">15 நிமிடத்தில் குடிநீர் &amp; மளிகை</string>
+    <string name="auth_hero_title_owner">உங்கள் கடையை எளிதாக நடத்துங்கள்</string>
+    <string name="auth_hero_subtitle">சில நொடிகளில் உள்நுழையவும் அல்லது பதிவு செய்யவும்</string>
+    <string name="auth_mode_login">உள்நுழை</string>
+    <string name="auth_mode_signup">புதிய பதிவு</string>
+    <string name="auth_continue_otp">தொடரவும் • OTP பெறு</string>
+    <string name="auth_create_account_cta">கணக்கு உருவாக்கி தொடரவும்</string>
+    <string name="auth_verify_continue_cta">OTP உறுதி &amp; தொடரவும்</string>
+    <string name="auth_edit_phone">மாற்று</string>
+    <string name="auth_otp_sent_to">+91 %1$s எண்ணுக்கு OTP அனுப்பப்பட்டது (டெமோ: 1234)</string>
+    <string name="auth_shop_name_label">கடை பெயர்</string>
+    <string name="auth_owner_login_title">கடை உரிமையாளர் நுழைவு</string>
+    <string name="auth_owner_sub">ஆர்டர்கள், டெலிவரி, கடன் பில் &amp; ஸ்டாக் நிர்வாகம்</string>
+    <string name="welcome_user_toast">NearFlow-க்கு நல்வரவு!</string>
+    <string name="owner_setup_cta">கடை அமைப்பு &amp; திட்டங்கள்</string>
+    <string name="owner_setup_progress_sub">%2$d-ல் %1$d படிகள் முடிந்தன</string>
+    <string name="owner_deliveries_cta">டெலிவரி &amp; அனுப்புதல்</string>
+    <string name="owner_deliveries_sub">%1$d டெலிவரிகள் நிலுவையில்</string>
+    <string name="delivery_summary_toggle">இன்றைய சுருக்கம்</string>
+    <string name="switch_role_cta">கணக்கு / பயன்முறை மாற்று</string>
+    <string name="guest_browsing_badge">விருந்தினர்</string>
+    <string name="guest_profile_banner_sub">முகவரிகள் சேமிக்க, ஆர்டர் &amp; காலி கேன்களைக் கண்காணிக்க உள்நுழையவும்</string>
+    <string name="signed_in_role_customer">வாடிக்கையாளர் கணக்கு</string>
+    <string name="signed_in_role_owner">உரிமையாளர் பணியிடம்</string>
+</resources>
