@@ -24,5 +24,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NearFlow"
+rootProject.name = "Nerzo"
 include(":app", ":backend")

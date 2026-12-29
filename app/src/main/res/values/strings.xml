@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">NearFlow</string>
+    <string name="app_name">Nerzo</string>
     <string name="brand_slogan">Your Needs. Our Flow.</string>
 
     <!-- Language -->
@@ -39,7 +39,7 @@
     <string name="promise_3">Easy Month-End Pay</string>
 
     <string name="footer_headline">Every Drop.\nOn Time.</string>
-    <string name="footer_subline">NearFlow • Crafted with care in Chennai</string>
+    <string name="footer_subline">Nerzo • Crafted with care in Chennai</string>
 
     <!-- Zepto-style Playful In-App Popups -->
     <string name="dismiss_cd">Dismiss</string>
@@ -340,7 +340,7 @@
     <string name="quick_flash_can">1-Tap 20L Can</string>
     <string name="quick_weekly_pass">Weekly Pass</string>
     <string name="quick_kitchen_combo">Kitchen Staples</string>
-    <string name="hydration_meter_title">Your NearFlow Meter</string>
+    <string name="hydration_meter_title">Your Nerzo Meter</string>
 
     <!-- Zepto-Style Checkout Window -->
     <string name="checkout_eta_banner">Arriving in 15 mins • Express</string>
@@ -374,11 +374,12 @@
     <string name="auth_create_account_cta">Create Account &amp; Continue</string>
     <string name="auth_verify_continue_cta">Verify OTP &amp; Continue</string>
     <string name="auth_edit_phone">Change</string>
-    <string name="auth_otp_sent_to">OTP sent to +91 %1$s (demo: 1234)</string>
+    <string name="auth_otp_sent_to">OTP sent to +91 %1$s</string>
+    <string name="auth_shop_code_label">Shop Code (optional for new shop)</string>
     <string name="auth_shop_name_label">Shop Name</string>
     <string name="auth_owner_login_title">Shop Owner Portal</string>
     <string name="auth_owner_sub">Manage orders, deliveries, credit bills &amp; stock</string>
-    <string name="welcome_user_toast">Welcome to NearFlow!</string>
+    <string name="welcome_user_toast">Welcome to Nerzo!</string>
     <string name="owner_setup_cta">Shop Setup &amp; Plans</string>
     <string name="owner_setup_progress_sub">%1$d of %2$d launch steps done</string>
     <string name="owner_deliveries_cta">Deliveries &amp; Dispatch</string>

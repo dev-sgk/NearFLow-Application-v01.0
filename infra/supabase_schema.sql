@@ -1,5 +1,5 @@
 -- =============================================================================
--- NearFlow Multi-Tenant Supabase (PostgreSQL) Schema & RLS Security Lockdown
+-- Nerzo Multi-Tenant Supabase (PostgreSQL) Schema & RLS Security Lockdown
 -- =============================================================================
 -- Paste and execute this entire script inside Supabase Dashboard -> SQL Editor.
 -- Safe to re-run (all CREATE / INDEX / RLS statements are idempotent).
@@ -289,7 +289,7 @@ CREATE TABLE IF NOT EXISTS public.processed_webhook_events (
 
 -- =============================================================================
 -- Supabase PostgREST Lockdown: Enable RLS & Revoke anon / authenticated Access
--- NearFlow backend accesses PostgreSQL directly with server credentials; the
+-- Nerzo backend accesses PostgreSQL directly with server credentials; the
 -- Supabase public REST API (anon/authenticated) must have zero table exposure.
 -- =============================================================================
 
@@ -322,9 +322,9 @@ BEGIN
     FOREACH tbl IN ARRAY all_tables LOOP
         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', tbl);
         IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
-            EXECUTE format('DROP POLICY IF EXISTS nearflow_service_role_all ON public.%I', tbl);
+            EXECUTE format('DROP POLICY IF EXISTS nerzo_service_role_all ON public.%I', tbl);
             EXECUTE format(
-                'CREATE POLICY nearflow_service_role_all ON public.%I FOR ALL TO service_role USING (true) WITH CHECK (true)',
+                'CREATE POLICY nerzo_service_role_all ON public.%I FOR ALL TO service_role USING (true) WITH CHECK (true)',
                 tbl
             );
         END IF;

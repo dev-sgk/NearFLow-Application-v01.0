@@ -6,40 +6,40 @@ plugins {
 }
 
 android {
-    namespace = "com.nascraft.neerflow"
+    namespace = "com.nascraft.nerzo"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.nascraft.nearflow"
+        applicationId = "com.nascraft.nerzo"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "NEARFLOW_API_URL", "\"http://10.0.2.2:8080\"")
-        buildConfigField("String", "NEARFLOW_API_HOST", "\"api.nearflow.app\"")
+        buildConfigField("String", "NERZO_API_URL", "\"http://10.0.2.2:8080\"")
+        buildConfigField("String", "NERZO_API_HOST", "\"api.nerzo.app\"")
         // Primary & backup SHA-256 SPKI pins for production TLS 1.3 pinning (replace with live cert pins before release)
-        buildConfigField("String", "NEARFLOW_CERT_PIN_PRIMARY", "\"sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"")
-        buildConfigField("String", "NEARFLOW_CERT_PIN_BACKUP", "\"sha256/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=\"")
-        buildConfigField("String", "RAZORPAY_MERCHANT_ID", "\"nearflow_merchant_live\"")
-        buildConfigField("String", "API_HMAC_SIGNING_SECRET", "\"nearflow-api-hmac-signing-secret-256\"")
+        buildConfigField("String", "NERZO_CERT_PIN_PRIMARY", "\"sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"")
+        buildConfigField("String", "NERZO_CERT_PIN_BACKUP", "\"sha256/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=\"")
+        buildConfigField("String", "RAZORPAY_MERCHANT_ID", "\"nerzo_merchant_live\"")
+        buildConfigField("String", "API_HMAC_SIGNING_SECRET", "\"nerzo-api-hmac-signing-secret-256\"")
     }
 
     buildTypes {
         debug {
-            val debugApiUrl = (findProperty("nearflowDebugApiUrl") as String?)
-                ?: System.getenv("NEARFLOW_DEBUG_API_URL")
+            val debugApiUrl = (findProperty("nerzoDebugApiUrl") as String?)
+                ?: System.getenv("NERZO_DEBUG_API_URL")
                 ?: "http://10.0.2.2:8080"
-            buildConfigField("String", "NEARFLOW_API_URL", "\"$debugApiUrl\"")
-            buildConfigField("String", "API_HMAC_SIGNING_SECRET", "\"nearflow-api-hmac-signing-secret-256\"")
+            buildConfigField("String", "NERZO_API_URL", "\"$debugApiUrl\"")
+            buildConfigField("String", "API_HMAC_SIGNING_SECRET", "\"nerzo-api-hmac-signing-secret-256\"")
         }
         release {
-            buildConfigField("String", "NEARFLOW_API_URL", "\"https://api.nearflow.app\"")
+            buildConfigField("String", "NERZO_API_URL", "\"https://api.nerzo.app\"")
             buildConfigField(
                 "String",
                 "API_HMAC_SIGNING_SECRET",
-                "\"${System.getenv("NEARFLOW_RELEASE_HMAC_SECRET").orEmpty()}\""
+                "\"${System.getenv("NERZO_RELEASE_HMAC_SECRET").orEmpty()}\""
             )
             isMinifyEnabled = true
             proguardFiles(

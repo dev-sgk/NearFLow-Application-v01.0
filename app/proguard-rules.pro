@@ -1,4 +1,4 @@
-# ProGuard rules for NearFlow
+# ProGuard rules for Nerzo
 -renamesourcefileattribute SourceFile
 -keepattributes SourceFile,LineNumberTable
 
@@ -11,7 +11,7 @@
 }
 
 # Razorpay Checkout SDK requirements
--keepclassmembers class com.nascraft.neerflow.MainActivity {
+-keepclassmembers class com.nascraft.nerzo.MainActivity {
     public void onPaymentSuccess(...);
     public void onPaymentError(...);
 }

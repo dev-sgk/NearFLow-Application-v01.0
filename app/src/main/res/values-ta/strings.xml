@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">NearFlow</string>
+    <string name="app_name">Nerzo</string>
     <string name="brand_slogan">உங்கள் தேவை. எங்கள் சேவை.</string>
 
     <!-- Language -->
@@ -39,7 +39,7 @@
     <string name="promise_3">எளிய மாத இறுதி பில்</string>
 
     <string name="footer_headline">ஒவ்வொரு துளியும்\nசரியான நேரத்தில்.</string>
-    <string name="footer_subline">NearFlow • சென்னையில் அன்புடன் உருவாக்கப்பட்டது</string>
+    <string name="footer_subline">Nerzo • சென்னையில் அன்புடன் உருவாக்கப்பட்டது</string>
 
     <!-- Zepto-style Playful In-App Popups -->
     <string name="dismiss_cd">மூடு</string>
@@ -340,7 +340,7 @@
     <string name="quick_flash_can">1-Tap 20லி கேன்</string>
     <string name="quick_weekly_pass">வாராந்திர பாஸ்</string>
     <string name="quick_kitchen_combo">சமையல் பொருட்கள்</string>
-    <string name="hydration_meter_title">உங்கள் NearFlow கணக்கு</string>
+    <string name="hydration_meter_title">உங்கள் Nerzo கணக்கு</string>
 
     <!-- Zepto-Style Checkout Window -->
     <string name="checkout_eta_banner">15 நிமிடத்தில் டெலிவரி • விரைவு</string>
@@ -374,11 +374,12 @@
     <string name="auth_create_account_cta">கணக்கு உருவாக்கி தொடரவும்</string>
     <string name="auth_verify_continue_cta">OTP உறுதி &amp; தொடரவும்</string>
     <string name="auth_edit_phone">மாற்று</string>
-    <string name="auth_otp_sent_to">+91 %1$s எண்ணுக்கு OTP அனுப்பப்பட்டது (டெமோ: 1234)</string>
+    <string name="auth_otp_sent_to">+91 %1$s எண்ணுக்கு OTP அனுப்பப்பட்டது</string>
+    <string name="auth_shop_code_label">கடை குறியீடு (புதிய கடைக்கு விருப்பம்)</string>
     <string name="auth_shop_name_label">கடை பெயர்</string>
     <string name="auth_owner_login_title">கடை உரிமையாளர் நுழைவு</string>
     <string name="auth_owner_sub">ஆர்டர்கள், டெலிவரி, கடன் பில் &amp; ஸ்டாக் நிர்வாகம்</string>
-    <string name="welcome_user_toast">NearFlow-க்கு நல்வரவு!</string>
+    <string name="welcome_user_toast">Nerzo-க்கு நல்வரவு!</string>
     <string name="owner_setup_cta">கடை அமைப்பு &amp; திட்டங்கள்</string>
     <string name="owner_setup_progress_sub">%2$d-ல் %1$d படிகள் முடிந்தன</string>
     <string name="owner_deliveries_cta">டெலிவரி &amp; அனுப்புதல்</string>

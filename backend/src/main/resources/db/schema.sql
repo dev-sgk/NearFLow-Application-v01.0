@@ -1,4 +1,4 @@
--- NearFlow Multi-Tenant PostgreSQL Schema (Synchronized with Exposed Tables.kt)
+-- Nerzo Multi-Tenant PostgreSQL Schema (Synchronized with Exposed Tables.kt)
 
 CREATE TABLE IF NOT EXISTS shops (
     id VARCHAR(64) PRIMARY KEY,

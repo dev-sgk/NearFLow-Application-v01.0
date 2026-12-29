@@ -4,11 +4,11 @@ plugins {
     application
 }
 
-group = "com.nascraft.nearflow"
+group = "com.nascraft.nerzo"
 version = "0.1.0"
 
 application {
-    mainClass.set("com.nascraft.nearflow.backend.ApplicationKt")
+    mainClass.set("com.nascraft.nerzo.backend.ApplicationKt")
 }
 
 tasks.named<JavaExec>("run") {
