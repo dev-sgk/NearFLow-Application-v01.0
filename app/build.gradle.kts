@@ -17,8 +17,8 @@ android {
         versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "NERZO_API_URL", "\"http://10.0.2.2:8080\"")
-        buildConfigField("String", "NERZO_API_HOST", "\"api.nerzo.app\"")
+        buildConfigField("String", "NERZO_API_URL", "\"https://nearflow-application-v01-0.onrender.com\"")
+        buildConfigField("String", "NERZO_API_HOST", "\"nearflow-application-v01-0.onrender.com\"")
         // Primary & backup SHA-256 SPKI pins for production TLS 1.3 pinning (replace with live cert pins before release)
         buildConfigField("String", "NERZO_CERT_PIN_PRIMARY", "\"sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"")
         buildConfigField("String", "NERZO_CERT_PIN_BACKUP", "\"sha256/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=\"")
@@ -30,12 +30,12 @@ android {
         debug {
             val debugApiUrl = (findProperty("nerzoDebugApiUrl") as String?)
                 ?: System.getenv("NERZO_DEBUG_API_URL")
-                ?: "http://10.0.2.2:8080"
+                ?: "https://nearflow-application-v01-0.onrender.com"
             buildConfigField("String", "NERZO_API_URL", "\"$debugApiUrl\"")
             buildConfigField("String", "API_HMAC_SIGNING_SECRET", "\"nerzo-api-hmac-signing-secret-256\"")
         }
         release {
-            buildConfigField("String", "NERZO_API_URL", "\"https://api.nerzo.app\"")
+            buildConfigField("String", "NERZO_API_URL", "\"https://nearflow-application-v01-0.onrender.com\"")
             buildConfigField(
                 "String",
                 "API_HMAC_SIGNING_SECRET",

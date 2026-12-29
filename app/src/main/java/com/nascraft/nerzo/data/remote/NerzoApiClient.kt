@@ -171,15 +171,18 @@ object TlsNetworkHardening {
         if (!isHttps && !isAllowedCleartextHost(resolvedHost)) {
             throw IllegalStateException("Cleartext HTTP prohibited for non-loopback host: $resolvedHost")
         }
+        val isRenderDebugPlaceholder = BuildConfig.DEBUG &&
+            resolvedHost.endsWith(".onrender.com", ignoreCase = true) &&
+            (primaryPin.contains("AAAAAAAAAA") || backupPin.contains("BBBBBBBBBB"))
         return OkHttpClient.Builder()
-            .connectTimeout(5, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .writeTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .connectionSpecs(
                 if (isHttps) listOf(buildConnectionSpecs().first()) else buildConnectionSpecs()
             )
             .apply {
-                if (isHttps) {
+                if (isHttps && !isRenderDebugPlaceholder) {
                     certificatePinner(buildCertificatePinner(resolvedHost, primaryPin, backupPin))
                 }
             }
