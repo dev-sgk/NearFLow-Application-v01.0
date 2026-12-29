@@ -79,7 +79,7 @@ fun Route.nerzoApiRoutes(
               <div class="card">
                 <span class="badge">RUNNING</span>
                 <h1>Nerzo Backend API</h1>
-                <p>The Nerzo Ktor server is running locally. The user interface is the Android app (running on your emulator/device).</p>
+                <p>The Nerzo Ktor server is running live. The user interface is the Android app (running on your emulator/device).</p>
                 <h3>Available Public Endpoints</h3>
                 <ul>
                   <li><a href="/health">/health</a> &mdash; Server &amp; database health JSON</li>
