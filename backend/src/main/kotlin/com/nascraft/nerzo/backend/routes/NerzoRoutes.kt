@@ -57,41 +57,23 @@ fun Route.nerzoApiRoutes(
     authService: AuthService,
     trustedProxies: Set<String> = emptySet()
 ) {
+    val webIndexHtml = object {}.javaClass.getResource("/web/index.html")?.readText(Charsets.UTF_8)
+
     get("/") {
-        call.respondText(
-            """
-            <!DOCTYPE html>
-            <html lang="en">
-            <head>
-              <meta charset="utf-8" />
-              <meta name="viewport" content="width=device-width, initial-scale=1" />
-              <title>Nerzo API Server</title>
-              <style>
-                body { font-family: system-ui, -apple-system, sans-serif; background: #f5f7fc; color: #131836; margin: 40px auto; max-width: 680px; padding: 0 20px; }
-                .card { background: #fff; border: 1px solid #e1e6f2; border-radius: 16px; padding: 24px; }
-                .badge { display: inline-block; background: #e3ef4f; color: #1f06ac; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
-                a { color: #0f42c0; text-decoration: none; font-weight: 600; }
-                a:hover { text-decoration: underline; }
-                li { margin: 8px 0; }
-              </style>
-            </head>
-            <body>
-              <div class="card">
-                <span class="badge">RUNNING</span>
-                <h1>Nerzo Backend API</h1>
-                <p>The Nerzo Ktor server is running live. The user interface is the Android app (running on your emulator/device).</p>
-                <h3>Available Public Endpoints</h3>
-                <ul>
-                  <li><a href="/health">/health</a> &mdash; Server &amp; database health JSON</li>
-                  <li><a href="/api/v1/shops/NERZO/snapshot">/api/v1/shops/NERZO/snapshot</a> &mdash; Default storefront catalog JSON</li>
-                  <li><a href="/api/v1/shops/MAHESH20/snapshot">/api/v1/shops/MAHESH20/snapshot</a> &mdash; Demo storefront catalog JSON</li>
-                </ul>
-              </div>
-            </body>
-            </html>
-            """.trimIndent(),
-            ContentType.Text.Html
-        )
+        if (webIndexHtml != null) {
+            call.respondText(webIndexHtml, ContentType.Text.Html)
+        } else {
+            call.respondText(
+                """
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8" /><title>Nerzo API Server</title></head>
+                <body><h1>Nerzo Backend API</h1><p><a href="/health">/health</a></p></body>
+                </html>
+                """.trimIndent(),
+                ContentType.Text.Html
+            )
+        }
     }
 
     get("/health") {
