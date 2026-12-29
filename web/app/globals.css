@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #f5f7fc;
+  color: #131836;
+  overflow-x: hidden;
+}
+
+.nerzo-hero-gradient {
+  background: linear-gradient(135deg, #1f06ac 0%, #0f42c0 60%, #3a69df 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

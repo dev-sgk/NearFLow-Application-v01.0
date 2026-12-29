@@ -102,6 +102,42 @@ fun Application.nerzoModule(
     }
 
     install(CallLogging)
+    // Allow Vercel web frontend & localhost:3000 to call Render API cleanly (CORS + preflight)
+    val extraCorsOrigins = System.getenv("CORS_ALLOWED_ORIGINS")
+        .orEmpty()
+        .split(",")
+        .map { it.trim().trimEnd('/') }
+        .filter { it.isNotEmpty() }
+        .toSet()
+    intercept(ApplicationCallPipeline.Plugins) {
+        val origin = call.request.headers[HttpHeaders.Origin]?.trimEnd('/')
+        val allowed = origin != null && (
+            origin in extraCorsOrigins ||
+                origin == "http://localhost:3000" ||
+                origin == "http://127.0.0.1:3000" ||
+                origin == "https://nerzo.app" ||
+                origin == "https://www.nerzo.app" ||
+                (origin.startsWith("https://") && origin.endsWith(".vercel.app"))
+            )
+        if (allowed) {
+            call.response.headers.append(HttpHeaders.AccessControlAllowOrigin, origin)
+            call.response.headers.append(HttpHeaders.Vary, "Origin")
+            call.response.headers.append(HttpHeaders.AccessControlAllowCredentials, "true")
+            call.response.headers.append(
+                HttpHeaders.AccessControlAllowHeaders,
+                "Authorization, Content-Type, Idempotency-Key, X-Nerzo-Timestamp, X-Nerzo-Nonce, X-Nerzo-Signature"
+            )
+            call.response.headers.append(
+                HttpHeaders.AccessControlAllowMethods,
+                "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+            )
+            if (call.request.local.method == io.ktor.http.HttpMethod.Options) {
+                call.respond(HttpStatusCode.NoContent)
+                finish()
+                return@intercept
+            }
+        }
+    }
     // Reject oversized Content-Length before DoubleReceive buffers bodies in memory
     intercept(ApplicationCallPipeline.Plugins) {
         val len = call.request.contentLength()

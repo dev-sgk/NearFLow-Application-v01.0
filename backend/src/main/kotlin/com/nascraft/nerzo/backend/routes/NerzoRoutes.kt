@@ -57,23 +57,11 @@ fun Route.nerzoApiRoutes(
     authService: AuthService,
     trustedProxies: Set<String> = emptySet()
 ) {
-    val webIndexHtml = object {}.javaClass.getResource("/web/index.html")?.readText(Charsets.UTF_8)
-
     get("/") {
-        if (webIndexHtml != null) {
-            call.respondText(webIndexHtml, ContentType.Text.Html)
-        } else {
-            call.respondText(
-                """
-                <!DOCTYPE html>
-                <html lang="en">
-                <head><meta charset="utf-8" /><title>Nerzo API Server</title></head>
-                <body><h1>Nerzo Backend API</h1><p><a href="/health">/health</a></p></body>
-                </html>
-                """.trimIndent(),
-                ContentType.Text.Html
-            )
-        }
+        call.respondText(
+            """{"service":"nerzo-backend","status":"ok","health":"/health"}""",
+            ContentType.Application.Json
+        )
     }
 
     get("/health") {
