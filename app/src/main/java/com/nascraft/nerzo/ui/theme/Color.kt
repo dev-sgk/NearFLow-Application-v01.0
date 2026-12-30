@@ -21,11 +21,12 @@ object NeerColors {
     val DeepSky = DeepCobalt
     val SkyGradientTop = RoyalCobalt
     val SkyGradientMid = SkyCornflower
-    val CanvasBackground = Color(0xFFF5F7FC)
+    val CanvasBackground = Color(0xFFF2F5FC)
+    val DeepNight = Color(0xFF12036B)
 
     val ActionBlue = RoyalCobalt
     val ActionBlueBright = SkyCornflower
-    val ActionBlueSoft = Color(0xFFEBF0FD) // Light tint of #5882E8
+    val ActionBlueSoft = Color(0xFFEAF0FE) // Light tint of #5882E8
 
     val AccentRed = DeepCobalt
     val AccentRedSoft = Color(0xFFEBF0FD)
@@ -45,7 +46,7 @@ object NeerColors {
 
     // Neutral crisp white & light surfaces
     val SurfaceWhite = Color(0xFFFFFFFF)
-    val CardStroke = Color(0xFFE1E6F2)
+    val CardStroke = Color(0xFFDDE3F2)
     val FrostedWhite = Color(0x2EFFFFFF)
     val FrostedWhiteStrong = Color(0xEBFFFFFF)
     val FrostedBorderTop = Color(0xB3FFFFFF)
@@ -65,7 +66,7 @@ object NeerColors {
     val NeutralSlateSoft = Color(0xFFF0F4FC)
 
     val HeroHeaderGradient: Brush = Brush.linearGradient(
-        colors = listOf(DeepCobalt, RoyalCobalt)
+        colors = listOf(Color(0xFF12036B), DeepCobalt, RoyalCobalt)
     )
 
     val ActionButtonGradient: Brush = Brush.horizontalGradient(
@@ -73,7 +74,7 @@ object NeerColors {
     )
 
     val DigitalPassGradient: Brush = Brush.linearGradient(
-        colors = listOf(DeepCobalt, RoyalCobalt, SkyCornflower)
+        colors = listOf(Color(0xFF12036B), DeepCobalt, RoyalCobalt)
     )
 
     val GlassBorderGradient: Brush = Brush.verticalGradient(

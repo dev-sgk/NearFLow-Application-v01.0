@@ -356,29 +356,40 @@ fun FloatingBottomBar(
     onSelectTab: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = NeerColors.SurfaceWhite,
-        shadowElevation = 6.dp
+    // Modern 2026 Floating Island Deep-Indigo Pill Dock with Electric Lemon-Volt active capsule
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Column {
-            HorizontalDivider(color = NeerColors.CardStroke, thickness = 1.dp)
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = Color(0xFF140575),
+            border = BorderStroke(1.dp, Color(0x33FFFFFF)),
+            shadowElevation = 16.dp
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items.forEach { item ->
                     val active = currentRoute == item.route
                     val tint by animateColorAsState(
-                        targetValue = if (active) NeerColors.DeepCobalt else NeerColors.TextTertiary,
+                        targetValue = if (active) NeerColors.DeepCobalt else Color(0xFFC8D5FA),
                         label = "tab_tint"
                     )
+                    val containerColor by animateColorAsState(
+                        targetValue = if (active) NeerColors.LemonVolt else Color.Transparent,
+                        label = "tab_bg"
+                    )
                     val iconScale by animateFloatAsState(
-                        targetValue = if (active) 1.08f else 1f,
+                        targetValue = if (active) 1.06f else 1f,
                         animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
                         label = "tab_scale"
                     )
@@ -387,35 +398,29 @@ fun FloatingBottomBar(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .defaultMinSize(minHeight = NeerDimens.MinTouchTarget)
+                            .defaultMinSize(minHeight = 52.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(containerColor)
                             .clickable(
                                 interactionSource = interactionSource,
                                 indication = null
                             ) { onSelectTab(item.route) }
-                            .padding(horizontal = 2.dp, vertical = 4.dp),
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Box(
+                        Icon(
+                            imageVector = item.icon,
+                            contentDescription = item.label,
+                            tint = tint,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(50))
-                                .background(if (active) NeerColors.LemonVolt else Color.Transparent)
-                                .padding(horizontal = 14.dp, vertical = 4.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = item.label,
-                                tint = if (active) NeerColors.DeepCobalt else NeerColors.TextTertiary,
-                                modifier = Modifier
-                                    .size(21.dp)
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    }
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(3.dp))
+                                .size(21.dp)
+                                .graphicsLayer {
+                                    scaleX = iconScale
+                                    scaleY = iconScale
+                                }
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = item.label,
                             style = MaterialTheme.typography.labelMedium,

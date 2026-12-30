@@ -294,35 +294,109 @@ fun CustomerHomeFoundation(
             }
         }
 
-        // 5. Sleek Nerzo Hydration & Can Meter
-        SolidSurfaceCard(
+        // 5. Modern Deep-Cobalt Bento Metric Card with Volt highlights
+        Surface(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 14.dp)
+            shape = RoundedCornerShape(22.dp),
+            color = Color.Transparent,
+            shadowElevation = 6.dp
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(NeerColors.HeroHeaderGradient)
+                    .padding(14.dp)
             ) {
-                MinimalStatColumn(
-                    label = stringResource(R.string.stat_cans),
-                    value = stringResource(R.string.cans_count_unit, customer.cansThisMonth),
-                    valueColor = NeerColors.DeepCobalt,
-                    modifier = Modifier.weight(1f)
-                )
-                VerticalDivider(modifier = Modifier.height(28.dp), color = NeerColors.CardStroke)
-                MinimalStatColumn(
-                    label = stringResource(R.string.stat_due),
-                    value = formatInr(customer.outstandingBalanceInr),
-                    valueColor = NeerColors.RoyalCobalt,
-                    modifier = Modifier.weight(1f)
-                )
-                VerticalDivider(modifier = Modifier.height(28.dp), color = NeerColors.CardStroke)
-                MinimalStatColumn(
-                    label = stringResource(R.string.stat_empty),
-                    value = "${customer.emptyCansHeld}",
-                    valueColor = NeerColors.SkyCornflower,
-                    modifier = Modifier.weight(1f)
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(16.dp),
+                        color = Color(0x1EFFFFFF),
+                        border = BorderStroke(1.dp, Color(0x30FFFFFF))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(R.string.cans_count_unit, customer.cansThisMonth),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = NeerColors.LemonVolt,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(R.string.stat_cans),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFFDBE4FA),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(16.dp),
+                        color = Color(0x1EFFFFFF),
+                        border = BorderStroke(1.dp, Color(0x30FFFFFF))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = formatInr(customer.outstandingBalanceInr),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(R.string.stat_due),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFFDBE4FA),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(16.dp),
+                        color = Color(0x1EFFFFFF),
+                        border = BorderStroke(1.dp, Color(0x30FFFFFF))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "${customer.emptyCansHeld}",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = NeerColors.LemonVolt,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(R.string.stat_empty),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFFDBE4FA),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
         }
 
