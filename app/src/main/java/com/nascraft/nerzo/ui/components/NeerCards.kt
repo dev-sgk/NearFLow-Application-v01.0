@@ -260,11 +260,11 @@ fun StickyCartBar(
             Spacer(modifier = Modifier.width(8.dp))
 
             Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = NeerColors.LemonVolt
+                shape = RoundedCornerShape(12.dp),
+                color = Color.White
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -297,8 +297,7 @@ fun LanguageTogglePill(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(NeerDimens.PillRadius),
-        color = Color(0x28FFFFFF),
-        border = BorderStroke(1.dp, Color(0x55FFFFFF))
+        color = Color.Transparent
     ) {
         Row(
             modifier = Modifier.padding(3.dp),
@@ -318,8 +317,8 @@ fun LanguageTogglePill(
                     Text(
                         text = if (lang == AppLanguage.ENGLISH) "EN" else "தமிழ்",
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
-                        color = if (selected) NeerColors.DeepCobalt else Color.White,
+                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        color = if (selected) NeerColors.DeepCobalt else NeerColors.TextSecondary,
                         maxLines = 1,
                         softWrap = false
                     )

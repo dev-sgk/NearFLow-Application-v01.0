@@ -1047,34 +1047,22 @@ private fun MinimalProductCard(
         ),
         contentPadding = PaddingValues(10.dp)
     ) {
-        // Zepto-style studio photo stage with top corner badge & bottom-right overlapping ADD CTA
+        // Reference-style clean photo stage with top-left Volt badge
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(126.dp)
+                .height(114.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(Color(0xFFF5F7FC)),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
+            ProductPhotoArt(
+                productId = product.id,
+                fallbackCategory = artType,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(116.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(Color(0xFFF0F4FC), Color(0xFFE6EEFD))
-                        )
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                ProductPhotoArt(
-                    productId = product.id,
-                    fallbackCategory = artType,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(6.dp)
-                )
-            }
-
-            // Energetic top-left product badge
+                    .fillMaxSize()
+                    .padding(6.dp)
+            )
             Surface(
                 shape = RoundedCornerShape(6.dp),
                 color = NeerColors.LemonVolt,
@@ -1085,137 +1073,38 @@ private fun MinimalProductCard(
                 Text(
                     text = stringResource(badgeRes),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.ExtraBold,
                     color = NeerColors.DeepCobalt,
+                    maxLines = 1,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
-
-            // Overlapping Zepto-style ADD / Stepper button docked bottom-right
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 4.dp)
-            ) {
-                AnimatedContent(
-                    targetState = quantityInCart > 0,
-                    transitionSpec = {
-                        (fadeIn(tween(180)) + scaleIn(initialScale = 0.9f)) togetherWith fadeOut(tween(140))
-                    },
-                    label = "cart_stepper_${product.id}"
-                ) { hasItems ->
-                    if (!hasItems) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = NeerColors.SurfaceWhite,
-                            border = BorderStroke(1.5.dp, NeerColors.RoyalCobalt),
-                            shadowElevation = 3.dp,
-                            modifier = Modifier
-                                .graphicsLayer { scaleX = addScale; scaleY = addScale }
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable(interactionSource = addInteraction, indication = null, onClick = onAdd)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.add_button),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = NeerColors.DeepCobalt,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-                            )
-                        }
-                    } else {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = NeerColors.DeepCobalt,
-                            shadowElevation = 3.dp
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Remove,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier
-                                        .size(22.dp)
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .clickable(onClick = onRemove)
-                                        .padding(2.dp)
-                                )
-                                AnimatedContent(
-                                    targetState = quantityInCart,
-                                    transitionSpec = {
-                                        (slideInVertically { -it } + fadeIn()) togetherWith
-                                            (slideOutVertically { it } + fadeOut())
-                                    },
-                                    label = "qty_roll_${product.id}"
-                                ) { count ->
-                                    Text(
-                                        text = "$count",
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        color = NeerColors.LemonVolt,
-                                        modifier = Modifier.padding(horizontal = 6.dp)
-                                    )
-                                }
-                                Icon(
-                                    imageVector = Icons.Outlined.Add,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier
-                                        .size(22.dp)
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .clickable(onClick = onAdd)
-                                        .padding(2.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        // Fast 15-min delivery tag + unit pill
+        // Reference-style micro ETA + unit row
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
-            Surface(
-                shape = RoundedCornerShape(5.dp),
-                color = NeerColors.ActionBlueSoft
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Bolt,
-                        contentDescription = null,
-                        tint = NeerColors.RoyalCobalt,
-                        modifier = Modifier.size(11.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.eta_15_mins),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                        fontWeight = FontWeight.Bold,
-                        color = NeerColors.RoyalCobalt
-                    )
-                }
-            }
+            Icon(
+                imageVector = Icons.Outlined.Bolt,
+                contentDescription = null,
+                tint = NeerColors.RoyalCobalt,
+                modifier = Modifier.size(12.dp)
+            )
             Text(
-                text = product.unit.resolve(language),
-                style = MaterialTheme.typography.labelSmall,
+                text = "${stringResource(R.string.eta_15_mins)} · ${product.unit.resolve(language)}",
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                fontWeight = FontWeight.Medium,
                 color = NeerColors.TextSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
 
-        Spacer(modifier = Modifier.height(5.dp))
+        Spacer(modifier = Modifier.height(3.dp))
 
         Text(
             text = product.name.resolve(language),
@@ -1227,13 +1116,89 @@ private fun MinimalProductCard(
             overflow = TextOverflow.Ellipsis
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        Text(
-            text = formatInr(product.priceInr),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = NeerColors.DeepCobalt
-        )
+        // Reference-style bottom row: Price left + Outlined ADD / Solid Stepper right
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = formatInr(product.priceInr),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = NeerColors.TextPrimary,
+                maxLines = 1
+            )
+
+            AnimatedContent(
+                targetState = quantityInCart > 0,
+                transitionSpec = {
+                    (fadeIn(tween(180)) + scaleIn(initialScale = 0.9f)) togetherWith fadeOut(tween(140))
+                },
+                label = "cart_stepper_${product.id}"
+            ) { hasItems ->
+                if (!hasItems) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.2.dp, NeerColors.RoyalCobalt),
+                        modifier = Modifier
+                            .graphicsLayer { scaleX = addScale; scaleY = addScale }
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(interactionSource = addInteraction, indication = null, onClick = onAdd)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.add_button),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = NeerColors.RoyalCobalt,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                        )
+                    }
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = NeerColors.DeepCobalt
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Remove,
+                                contentDescription = "Decrease quantity",
+                                tint = Color.White,
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable(onClick = onRemove)
+                                    .padding(2.dp)
+                            )
+                            Text(
+                                text = "$quantityInCart",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = NeerColors.LemonVolt,
+                                modifier = Modifier.padding(horizontal = 6.dp)
+                            )
+                            Icon(
+                                imageVector = Icons.Outlined.Add,
+                                contentDescription = "Increase quantity",
+                                tint = Color.White,
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable(onClick = onAdd)
+                                    .padding(2.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }

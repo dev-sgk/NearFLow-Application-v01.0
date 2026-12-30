@@ -118,227 +118,206 @@ fun StorefrontTopHeader(
         }
     }
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
-        color = Color.Transparent,
-        shadowElevation = 6.dp
+    // Airy, light modern header matching reference screenshot (soft pastel tint fading into pure white canvas)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    colors = listOf(Color(0xFFE7EEFF), Color(0xFFF3F6FE), Color(0xFFFFFFFF))
+                )
+            )
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NeerColors.HeroHeaderGradient)
+                .statusBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                drawCircle(
-                    color = Color(0x185882E8),
-                    radius = size.height * 0.85f,
-                    center = Offset(size.width * 0.92f, size.height * 0.15f)
-                )
-                drawCircle(
-                    color = Color(0x12E3EF4F),
-                    radius = size.height * 0.42f,
-                    center = Offset(size.width * 0.10f, size.height * 0.85f)
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
+            // Top bar: Left ("DELIVERY IN / 15 mins ⚡ / shop"), Right (Language + Avatar/Login pills)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Top bar: ETA badge on left, Language + Login/Account on right (Tamil-safe, zero truncation)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = NeerColors.LemonVolt,
-                        modifier = Modifier.weight(1f, fill = false)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.delivery_eta_badge).uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = NeerColors.RoyalCobalt,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        Text(
+                            text = stringResource(R.string.eta_15_mins),
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = NeerColors.TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .graphicsLayer {
+                                    scaleX = pulseScale
+                                    scaleY = pulseScale
+                                }
+                                .clip(CircleShape)
+                                .background(NeerColors.LemonVolt),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(6.dp)
-                                    .graphicsLayer {
-                                        scaleX = pulseScale
-                                        scaleY = pulseScale
-                                    }
-                                    .clip(CircleShape)
-                                    .background(NeerColors.DeepCobalt)
-                            )
                             Icon(
                                 imageVector = Icons.Outlined.Bolt,
                                 contentDescription = null,
                                 tint = NeerColors.DeepCobalt,
-                                modifier = Modifier.size(13.dp)
-                            )
-                            Text(
-                                text = stringResource(R.string.delivery_eta_badge),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = NeerColors.DeepCobalt,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis
+                                modifier = Modifier.size(14.dp)
                             )
                         }
                     }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        LanguageTogglePill(
-                            currentLanguage = currentLanguage,
-                            onSelectLanguage = onLanguageChange
-                        )
-                        if (showLoginPill) {
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = NeerColors.LemonVolt,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .clickable(onClick = onLoginClick)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.login_cta),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = NeerColors.DeepCobalt,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp)
-                                )
-                            }
-                        } else if (showSettingsButton) {
-                            Surface(
-                                shape = CircleShape,
-                                color = Color(0x24FFFFFF),
-                                border = BorderStroke(1.dp, Color(0x45FFFFFF)),
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .clickable(onClick = onRoleSettingsClick)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Tune,
-                                        contentDescription = stringResource(R.string.role_switcher_label),
-                                        tint = Color.White,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
                     Text(
-                        text = greeting,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = shopName,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = NeerColors.TextOnBlueMuted,
+                        text = "$greeting · $shopName",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = NeerColors.TextSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                if (showSearchBar) {
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = NeerColors.SurfaceWhite,
-                        shadowElevation = 3.dp
-                    ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .defaultMinSize(minHeight = 48.dp)
-                        .padding(horizontal = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Search,
-                        contentDescription = null,
-                        tint = NeerColors.RoyalCobalt,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Box(modifier = Modifier.weight(1f)) {
-                        if (searchQuery.isEmpty()) {
-                            AnimatedContent(
-                                targetState = hintIds[hintIndex],
-                                transitionSpec = {
-                                    (slideInVertically { it / 2 } + fadeIn(tween(260))) togetherWith
-                                        (slideOutVertically { -it / 2 } + fadeOut(tween(180)))
-                                },
-                                label = "rotating_search_hint"
-                            ) { hintRes ->
-                                Text(
-                                    text = stringResource(hintRes),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = NeerColors.TextTertiary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                        BasicTextField(
-                            value = searchQuery,
-                            onValueChange = onSearchQueryChange,
-                            singleLine = true,
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(
-                                color = NeerColors.TextPrimary,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            cursorBrush = SolidColor(NeerColors.RoyalCobalt),
-                            modifier = Modifier.fillMaxWidth()
+                    // Clean white pill language switcher matching reference balance chip
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, NeerColors.CardStroke),
+                        shadowElevation = 2.dp
+                    ) {
+                        LanguageTogglePill(
+                            currentLanguage = currentLanguage,
+                            onSelectLanguage = onLanguageChange
                         )
                     }
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(
-                            onClick = { onSearchQueryChange("") },
-                            modifier = Modifier.size(32.dp)
+                    if (showLoginPill) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = NeerColors.DeepCobalt,
+                            shadowElevation = 2.dp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .clickable(onClick = onLoginClick)
                         ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.clear_search_cd),
-                                tint = NeerColors.TextSecondary,
-                                modifier = Modifier.size(18.dp)
+                            Text(
+                                text = stringResource(R.string.login_cta),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = NeerColors.LemonVolt,
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp)
                             )
+                        }
+                    } else if (showSettingsButton) {
+                        Surface(
+                            shape = CircleShape,
+                            color = NeerColors.DeepCobalt,
+                            shadowElevation = 2.dp,
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .clickable(onClick = onRoleSettingsClick)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Tune,
+                                    contentDescription = stringResource(R.string.role_switcher_label),
+                                    tint = NeerColors.LemonVolt,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                     }
                 }
             }
-        }
-        }
+
+            if (showSearchBar) {
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = NeerColors.SurfaceWhite,
+                    border = BorderStroke(1.dp, NeerColors.CardStroke),
+                    shadowElevation = 2.dp
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = 48.dp)
+                            .padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = null,
+                            tint = NeerColors.TextSecondary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Box(modifier = Modifier.weight(1f)) {
+                            if (searchQuery.isEmpty()) {
+                                AnimatedContent(
+                                    targetState = hintIds[hintIndex],
+                                    transitionSpec = {
+                                        (slideInVertically { it / 2 } + fadeIn(tween(260))) togetherWith
+                                            (slideOutVertically { -it / 2 } + fadeOut(tween(180)))
+                                    },
+                                    label = "rotating_search_hint"
+                                ) { hintRes ->
+                                    Text(
+                                        text = stringResource(hintRes),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = NeerColors.TextTertiary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                            BasicTextField(
+                                value = searchQuery,
+                                onValueChange = onSearchQueryChange,
+                                singleLine = true,
+                                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                    color = NeerColors.TextPrimary,
+                                    fontWeight = FontWeight.Medium
+                                ),
+                                cursorBrush = SolidColor(NeerColors.RoyalCobalt),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(
+                                onClick = { onSearchQueryChange("") },
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = stringResource(R.string.clear_search_cd),
+                                    tint = NeerColors.TextSecondary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -356,7 +335,7 @@ fun FloatingBottomBar(
     onSelectTab: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Modern 2026 Floating Island Deep-Indigo Pill Dock with Electric Lemon-Volt active capsule
+    // Clean, airy white pill dock matching reference screenshot with Nerzo Volt/Cobalt active state
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -367,9 +346,9 @@ fun FloatingBottomBar(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
-            color = Color(0xFF140575),
-            border = BorderStroke(1.dp, Color(0x33FFFFFF)),
-            shadowElevation = 16.dp
+            color = Color.White,
+            border = BorderStroke(1.dp, NeerColors.CardStroke),
+            shadowElevation = 10.dp
         ) {
             Row(
                 modifier = Modifier
@@ -381,7 +360,7 @@ fun FloatingBottomBar(
                 items.forEach { item ->
                     val active = currentRoute == item.route
                     val tint by animateColorAsState(
-                        targetValue = if (active) NeerColors.DeepCobalt else Color(0xFFC8D5FA),
+                        targetValue = if (active) NeerColors.DeepCobalt else NeerColors.TextTertiary,
                         label = "tab_tint"
                     )
                     val containerColor by animateColorAsState(
