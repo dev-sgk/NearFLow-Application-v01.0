@@ -146,7 +146,7 @@
     <string name="full_name_label">பெயர்</string>
     <string name="phone_number_label">மொபைல் எண்</string>
     <string name="send_otp_cta">OTP அனுப்பு</string>
-    <string name="enter_otp_label">4-இலக்க OTP (மாதிரி: 1234)</string>
+    <string name="enter_otp_label">6-இலக்க OTP</string>
     <string name="verify_save_cta">சரிபார்த்து சேமி</string>
     <string name="ledger_title">கணக்கு &amp; பில்கள்</string>
     <string name="no_ledger_title">நிலுவை இல்லை</string>

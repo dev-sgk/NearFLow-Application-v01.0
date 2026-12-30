@@ -65,7 +65,16 @@ fun Route.nerzoApiRoutes(
     }
 
     get("/health") {
-        call.respond(HealthResponse(status = "ok", database = dbMode))
+        val dbOk = runCatching {
+            org.jetbrains.exposed.sql.transactions.transaction {
+                exec("SELECT 1") { rs -> rs.next() } == true
+            }
+        }.getOrDefault(false)
+        if (dbOk) {
+            call.respond(HttpStatusCode.OK, HealthResponse(status = "ok", database = dbMode))
+        } else {
+            call.respond(HttpStatusCode.ServiceUnavailable, HealthResponse(status = "degraded", database = "unavailable"))
+        }
     }
 
     route("/api/v1") {

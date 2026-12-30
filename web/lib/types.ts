@@ -1,4 +1,4 @@
-export type AppRole = "CUSTOMER" | "OWNER" | "DELIVERY";
+export type AppRole = "CUSTOMER" | "OWNER" | "STAFF" | "DELIVERY";
 
 export interface BilingualText {
   en: string;

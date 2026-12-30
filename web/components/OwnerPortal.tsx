@@ -34,7 +34,7 @@ export function OwnerPortal({
   const [busy, setBusy] = useState(false);
 
   // Add Product form
-  const [npCat, setNpCat] = useState("cat_water");
+  const [npCat, setNpCat] = useState("cat_cans");
   const [npName, setNpName] = useState("");
   const [npUnit, setNpUnit] = useState("20L Can");
   const [npPrice, setNpPrice] = useState("40");
@@ -64,8 +64,7 @@ export function OwnerPortal({
         </h2>
         <p className="mt-2 text-sm text-nerzo-muted">
           Sign in as an Owner — or launch a brand-new shop code — to manage
-          products, inventory, orders, deliveries, and customers live on
-          Supabase.
+          products, inventory, orders, deliveries, and customers live.
         </p>
         <button
           onClick={onRequireOwnerAuth}
@@ -85,13 +84,15 @@ export function OwnerPortal({
     snapshot?.categories && snapshot.categories.length > 0
       ? snapshot.categories
       : [
-          { id: "cat_water", name: { en: "Water Cans", ta: "தண்ணீர் கேன்" }, artType: "WATER_CANS" },
+          { id: "cat_cans", name: { en: "Water Cans", ta: "தண்ணீர் கேன்" }, artType: "WATER_CANS" },
           { id: "cat_rice", name: { en: "Rice", ta: "அரிசி" }, artType: "RICE" },
           { id: "cat_dal", name: { en: "Dal & Pulses", ta: "பருப்பு" }, artType: "DAL" },
           { id: "cat_others", name: { en: "Essentials", ta: "அத்தியாவசியம்" }, artType: "OTHERS" },
         ];
 
-  const revenue = orders.reduce((s, o) => s + o.totalInr, 0);
+  const revenue = orders
+    .filter((o) => o.status !== "CANCELLED")
+    .reduce((s, o) => s + o.totalInr, 0);
   const lowStockCount = products.filter((p) => p.stockCount <= p.reorderLevel).length;
   const pendingDues = customers.reduce((s, c) => s + c.outstandingBalanceInr, 0);
   const totalExpenses = expenses.reduce((s, e) => s + e.amountInr, 0);
@@ -112,6 +113,16 @@ export function OwnerPortal({
   async function handleAddProduct(e: React.FormEvent) {
     e.preventDefault();
     if (!npName.trim()) return;
+    const price = Number.parseInt(npPrice, 10);
+    const stock = Number.parseInt(npStock, 10);
+    if (!Number.isFinite(price) || price <= 0) {
+      onToast("Enter a valid positive price in ₹.");
+      return;
+    }
+    if (!Number.isFinite(stock) || stock < 0) {
+      onToast("Stock quantity cannot be negative.");
+      return;
+    }
     await runAction(
       async () => {
         await nerzoApi.saveProduct(shopCode, session!.accessToken, {
@@ -120,14 +131,14 @@ export function OwnerPortal({
           nameTa: npName.trim(),
           unitEn: npUnit.trim() || "1 unit",
           unitTa: npUnit.trim() || "1 unit",
-          priceInr: Number(npPrice) || 40,
-          stockCount: Number(npStock) || 0,
+          priceInr: price,
+          stockCount: stock,
           reorderLevel: 10,
           isAvailable: true,
         });
         setNpName("");
       },
-      "Product saved to Supabase!"
+      "Product saved!"
     );
   }
 
@@ -376,7 +387,7 @@ export function OwnerPortal({
               disabled={busy || !npName.trim()}
               className="mt-3 rounded-xl bg-gradient-to-r from-nerzo-deep to-nerzo-royal px-5 py-2.5 text-sm font-extrabold text-white disabled:opacity-50"
             >
-              Save Product to Supabase
+              Save Product
             </button>
           </form>
 

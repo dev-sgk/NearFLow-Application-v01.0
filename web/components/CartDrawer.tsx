@@ -33,6 +33,13 @@ export function CartDrawer({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    if (open) {
+      setAddress(defaultAddress || "");
+      setError(null);
+    }
+  }, [open, defaultAddress]);
+
   if (!open) return null;
 
   const items = Object.entries(cart)
@@ -103,8 +110,10 @@ export function CartDrawer({
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-nerzo-deep px-2 py-1 text-white">
                     <button
+                      disabled={submitting}
                       onClick={() => onUpdateQty(product.id, -1)}
-                      className="text-nerzo-volt"
+                      aria-label={`Decrease ${product.name.en}`}
+                      className="text-nerzo-volt disabled:opacity-40"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -112,8 +121,10 @@ export function CartDrawer({
                       {qty}
                     </span>
                     <button
+                      disabled={submitting}
                       onClick={() => onUpdateQty(product.id, 1)}
-                      className="text-nerzo-volt"
+                      aria-label={`Increase ${product.name.en}`}
+                      className="text-nerzo-volt disabled:opacity-40"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>

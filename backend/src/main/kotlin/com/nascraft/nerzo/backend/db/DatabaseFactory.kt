@@ -10,6 +10,13 @@ import org.jetbrains.exposed.sql.transactions.transaction
 object DatabaseFactory {
 
     private const val DEFAULT_DEV_DB_PASSWORD = "nerzo_dev_password"
+    @Volatile
+    private var activeDataSource: HikariDataSource? = null
+
+    fun close() {
+        runCatching { activeDataSource?.close() }
+        activeDataSource = null
+    }
 
     /**
      * Connects to PostgreSQL when DATABASE_URL is provided (e.g. Docker Compose / Cloud),
@@ -45,16 +52,19 @@ object DatabaseFactory {
                 this.driverClassName = "org.postgresql.Driver"
                 this.username = username
                 this.password = password
+                addDataSourceProperty("prepareThreshold", "0")
                 maximumPoolSize = System.getenv("DB_MAX_POOL_SIZE")?.toIntOrNull()?.coerceIn(5, 50) ?: 15
                 minimumIdle = 2
                 connectionTimeout = 5_000L
                 idleTimeout = 60_000L
                 leakDetectionThreshold = 10_000L
                 isAutoCommit = false
-                transactionIsolation = "TRANSACTION_REPEATABLE_READ"
+                transactionIsolation = "TRANSACTION_READ_COMMITTED"
                 validate()
             }
-            Database.connect(HikariDataSource(config))
+            val ds = HikariDataSource(config)
+            activeDataSource = ds
+            Database.connect(ds)
         } else {
             val h2Pool = HikariConfig().apply {
                 this.jdbcUrl = jdbcUrl
@@ -66,7 +76,9 @@ object DatabaseFactory {
                 connectionTimeout = 5_000L
                 isAutoCommit = false
             }
-            Database.connect(HikariDataSource(h2Pool))
+            val ds = HikariDataSource(h2Pool)
+            activeDataSource = ds
+            Database.connect(ds)
         }
         TransactionManager.defaultDatabase = db
 

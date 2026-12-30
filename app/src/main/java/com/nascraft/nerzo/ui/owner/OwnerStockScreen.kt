@@ -399,7 +399,7 @@ private fun ProductEditorSheetContent(
     val lang = snapshot.language
     val fallbackCategories = remember {
         listOf(
-            "cat_water" to BilingualText("Water Cans", "தண்ணீர் கேன்"),
+            "cat_cans" to BilingualText("Water Cans", "தண்ணீர் கேன்"),
             "cat_rice" to BilingualText("Rice", "அரிசி"),
             "cat_dal" to BilingualText("Dal & Pulses", "பருப்பு"),
             "cat_others" to BilingualText("Essentials", "அத்தியாவசியம்")

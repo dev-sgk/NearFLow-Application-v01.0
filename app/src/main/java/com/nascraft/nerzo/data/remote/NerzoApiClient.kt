@@ -381,7 +381,10 @@ class NerzoApiClient(
                 )
                 true
             } else {
-                store.clearAll()
+                // Only wipe stored session on definitive auth rejection (401/403), not transient 5xx/429 cold starts
+                if (res.status.value == 401 || res.status.value == 403) {
+                    store.clearAll()
+                }
                 false
             }
         }.getOrDefault(false)
@@ -389,9 +392,8 @@ class NerzoApiClient(
 
     suspend fun requestStepUp(): Boolean = runCatching {
         val store = tokenStore ?: return false
-        val access = store.getAccessToken() ?: return false
         val body = SnapshotCodec.json.encodeToString(StepUpPayload(biometricVerified = true))
-        val res = sendRaw("POST", "/api/v1/auth/step-up", body, access)
+        val res = sendWithAuthRetry("POST", "/api/v1/auth/step-up", body)
         if (res.status.isSuccess()) {
             val dto = SnapshotCodec.json.decodeFromString<StepUpDto>(res.bodyAsText())
             store.saveStepUpToken(dto.stepUpToken, dto.expiresInSeconds)

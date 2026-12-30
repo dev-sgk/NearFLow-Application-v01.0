@@ -19,6 +19,7 @@ WORKDIR /app
 COPY --from=builder /workspace/backend/build/install/backend/ ./
 
 ENV PORT=8080
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
 EXPOSE 8080
 
 CMD ["bin/backend"]

@@ -433,6 +433,12 @@ class AuthService(
 
                     // Ensure shop exists when onboarding a brand-new shop as first OWNER, or for bootstrap shops
                     val shopExists = ShopsTable.selectAll().where { ShopsTable.id eq shopId }.any()
+                    if (!shopExists && grantedRole == "CUSTOMER" && cleanShop !in setOf("NERZO", "MAHESH20")) {
+                        return@transaction AuthResult.Fail(
+                            HttpStatusCode.NotFound,
+                            "Shop $cleanShop not found"
+                        )
+                    }
                     if (!shopExists && (grantedRole == "OWNER" || cleanShop in setOf("NERZO", "MAHESH20"))) {
                         ShopsTable.insert {
                             it[id] = shopId
@@ -672,7 +678,7 @@ class AuthService(
     }
 
     fun isSessionRevoked(familyId: String?): Boolean {
-        if (familyId.isNullOrBlank()) return false
+        if (familyId.isNullOrBlank()) return true
         return transaction {
             RevokedSessionsTable.selectAll().where { RevokedSessionsTable.familyId eq familyId }.any()
         }

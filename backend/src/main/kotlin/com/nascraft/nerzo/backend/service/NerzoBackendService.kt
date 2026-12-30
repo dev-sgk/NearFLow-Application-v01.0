@@ -347,10 +347,15 @@ class NerzoBackendService {
 
         val currentStatus = ord[OrdersTable.status]
         val targetStatus = req.status.trim().uppercase()
+        if (targetStatus == "DELIVERED") {
+            throw ValidationExceptionHelper.invalid("status", "Use POST /api/v1/orders/{orderId}/deliver to complete delivery and reconcile stock/cash")
+        }
+        if (targetStatus == "CANCELLED") {
+            throw ValidationExceptionHelper.invalid("status", "Use POST /api/v1/orders/{orderId}/cancel to cancel orders and reconcile credit balance")
+        }
         val allowedNext = when (currentStatus) {
-            "PLACED" -> setOf("CONFIRMED", "OUT_FOR_DELIVERY", "CANCELLED")
-            "CONFIRMED" -> setOf("OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED")
-            "OUT_FOR_DELIVERY" -> setOf("DELIVERED", "CANCELLED")
+            "PLACED" -> setOf("CONFIRMED", "OUT_FOR_DELIVERY")
+            "CONFIRMED" -> setOf("OUT_FOR_DELIVERY")
             else -> emptySet()
         }
         if (targetStatus != currentStatus && targetStatus !in allowedNext) {

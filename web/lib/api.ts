@@ -21,13 +21,40 @@ export interface StoredSession {
 }
 
 const SESSION_KEY = "nerzo_web_session_v1";
+const REQUEST_TIMEOUT_MS = 35_000;
+
+let refreshInFlight: Promise<StoredSession | null> | null = null;
+let sessionListener: ((session: StoredSession | null) => void) | null = null;
+
+export function setSessionChangeListener(
+  fn: ((session: StoredSession | null) => void) | null
+): void {
+  sessionListener = fn;
+}
 
 export function loadSession(): StoredSession | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(SESSION_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as StoredSession;
+    const parsed = JSON.parse(raw) as Partial<StoredSession>;
+    if (
+      typeof parsed?.accessToken !== "string" ||
+      typeof parsed?.refreshToken !== "string" ||
+      typeof parsed?.userId !== "string" ||
+      typeof parsed?.role !== "string" ||
+      typeof parsed?.shopCode !== "string"
+    ) {
+      return null;
+    }
+    return {
+      accessToken: parsed.accessToken,
+      refreshToken: parsed.refreshToken,
+      userId: parsed.userId,
+      role: parsed.role as AppRole,
+      phone: typeof parsed.phone === "string" ? parsed.phone : "",
+      shopCode: parsed.shopCode,
+    };
   } catch {
     return null;
   }
@@ -36,30 +63,42 @@ export function loadSession(): StoredSession | null {
 export function saveSession(session: StoredSession): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  sessionListener?.(session);
 }
 
 export function clearSession(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(SESSION_KEY);
+  sessionListener?.(null);
 }
 
 async function request<T>(
   path: string,
   options: RequestInit = {},
   token?: string | null,
-  retryRefresh = true
+  retryRefresh = Boolean(token)
 ): Promise<T> {
+  const method = (options.method || "GET").toUpperCase();
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(options.body ? { "Content-Type": "application/json" } : {}),
     ...(options.headers as Record<string, string> | undefined),
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-    cache: "no-store",
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      method,
+      headers,
+      cache: "no-store",
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 
   if (res.status === 401 && retryRefresh) {
     const existing = loadSession();
@@ -92,34 +131,42 @@ async function request<T>(
 async function tryRefreshToken(
   refreshToken: string
 ): Promise<StoredSession | null> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refreshToken }),
-    });
-    if (!res.ok) {
-      clearSession();
+  if (refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refreshToken }),
+      });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          clearSession();
+        }
+        return null;
+      }
+      const pair = (await res.json()) as TokenPairResponse;
+      const prev = loadSession();
+      const next: StoredSession = {
+        accessToken: pair.accessToken,
+        refreshToken: pair.refreshToken,
+        userId: pair.userId,
+        role: pair.role,
+        phone: prev?.phone || "",
+        shopCode:
+          pair.shopId.replace(/^shop_/, "").toUpperCase() ||
+          prev?.shopCode ||
+          "NERZO",
+      };
+      saveSession(next);
+      return next;
+    } catch {
       return null;
+    } finally {
+      refreshInFlight = null;
     }
-    const pair = (await res.json()) as TokenPairResponse;
-    const prev = loadSession();
-    const next: StoredSession = {
-      accessToken: pair.accessToken,
-      refreshToken: pair.refreshToken,
-      userId: pair.userId,
-      role: pair.role,
-      phone: prev?.phone || "",
-      shopCode:
-        pair.shopId.replace(/^shop_/, "").toUpperCase() ||
-        prev?.shopCode ||
-        "NERZO",
-    };
-    saveSession(next);
-    return next;
-  } catch {
-    return null;
-  }
+  })();
+  return refreshInFlight;
 }
 
 export const nerzoApi = {
@@ -129,14 +176,20 @@ export const nerzoApi = {
     request<ShopSnapshotDto>(
       `/api/v1/shops/${encodeURIComponent(shopCode.trim().toUpperCase() || "NERZO")}/snapshot`,
       {},
-      token
+      token,
+      false
     ),
 
   sendOtp: (phone: string, shopCode: string) =>
-    request<SendOtpResponse>("/api/v1/auth/otp/send", {
-      method: "POST",
-      body: JSON.stringify({ phone, shopCode }),
-    }),
+    request<SendOtpResponse>(
+      "/api/v1/auth/otp/send",
+      {
+        method: "POST",
+        body: JSON.stringify({ phone, shopCode }),
+      },
+      null,
+      false
+    ),
 
   verifyOtp: (
     phone: string,
@@ -144,16 +197,21 @@ export const nerzoApi = {
     shopCode: string,
     role: AppRole
   ) =>
-    request<TokenPairResponse>("/api/v1/auth/otp/verify", {
-      method: "POST",
-      body: JSON.stringify({
-        phone,
-        otp,
-        shopCode,
-        role,
-        deviceId: "nerzo-web",
-      }),
-    }),
+    request<TokenPairResponse>(
+      "/api/v1/auth/otp/verify",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          phone,
+          otp,
+          shopCode,
+          role,
+          deviceId: "nerzo-web",
+        }),
+      },
+      null,
+      false
+    ),
 
   logout: (token: string | null, refreshToken?: string | null) =>
     request<{ status: string }>(
@@ -192,7 +250,7 @@ export const nerzoApi = {
   ) =>
     request<ShopSnapshotDto>(
       `/api/v1/orders/${encodeURIComponent(orderId)}/status`,
-      { method: "POST", body: JSON.stringify({ status, assignedTo }) },
+      { method: "PATCH", body: JSON.stringify({ status, assignedTo }) },
       token
     ),
 

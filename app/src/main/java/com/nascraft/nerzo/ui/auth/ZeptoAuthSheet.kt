@@ -93,7 +93,9 @@ fun ZeptoAuthSheetContent(
     var authError by remember { mutableStateOf<String?>(null) }
 
     val normalizedPhone = phone.filter { it.isDigit() || it == '+' }
-    val phoneDigitsOk = normalizedPhone.count { it.isDigit() } >= 10
+    val digitsOnly = normalizedPhone.filter { it.isDigit() }
+    val indian10 = if (digitsOnly.length > 10) digitsOnly.takeLast(10) else digitsOnly
+    val phoneDigitsOk = indian10.length == 10 && indian10[0] in '6'..'9'
     val canSendOtp = if (selectedRole == UserRole.CUSTOMER) {
         phoneDigitsOk && (!isSignUp || fullName.isNotBlank())
     } else {
@@ -522,10 +524,10 @@ fun ZeptoAuthSheetContent(
                         }
                     )
                     .clickable(enabled = buttonEnabled) {
-                        val authPhone = normalizedPhone
+                        val authPhone = indian10
                         val generatedOwnerCode = run {
-                            val prefix = shopName.uppercase().filter { it.isLetterOrDigit() }.take(6).ifBlank { "NERZO" }
-                            val suffix = authPhone.filter { it.isDigit() }.takeLast(4).ifBlank { "1001" }
+                            val prefix = shopName.uppercase().filter { it in 'A'..'Z' || it in '0'..'9' }.take(6).ifBlank { "NERZO" }
+                            val suffix = indian10.takeLast(4).ifBlank { "1001" }
                             "${prefix}${suffix}"
                         }
                         val targetShopCode = if (otpSent && activeAuthShopCode.isNotBlank()) {
@@ -564,7 +566,6 @@ fun ZeptoAuthSheetContent(
                                         )
                                     } else {
                                         val finalEmail = ownerEmail.trim()
-                                            .ifBlank { "owner+${authPhone.takeLast(4)}@nerzo.app" }
                                         onOwnerAuthSuccess(
                                             finalEmail,
                                             "+91 ${authPhone.removePrefix("+91")}",

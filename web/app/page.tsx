@@ -17,6 +17,7 @@ import {
   clearSession,
   loadSession,
   nerzoApi,
+  setSessionChangeListener,
   StoredSession,
 } from "@/lib/api";
 import { AppRole, ShopSnapshotDto } from "@/lib/types";
@@ -51,9 +52,11 @@ export default function HomePage() {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  const toastTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const showToast = useCallback((msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 3200);
   }, []);
 
   const fetchShop = useCallback(
@@ -61,10 +64,11 @@ export default function HomePage() {
       const clean = code.trim().toUpperCase() || "NERZO";
       setLoading(true);
       try {
-        const snap = await nerzoApi.getSnapshot(
-          clean,
-          activeSession?.accessToken ?? null
-        );
+        const tokenForShop =
+          activeSession && activeSession.shopCode.toUpperCase() === clean
+            ? activeSession.accessToken
+            : null;
+        const snap = await nerzoApi.getSnapshot(clean, tokenForShop);
         setSnapshot(snap);
         setShopCode(clean);
         setShopInput(clean);
@@ -78,10 +82,12 @@ export default function HomePage() {
   );
 
   useEffect(() => {
+    setSessionChangeListener((next) => setSession(next));
     const saved = loadSession();
     setSession(saved);
     const initialCode = saved?.shopCode || "NERZO";
     fetchShop(initialCode, saved);
+    return () => setSessionChangeListener(null);
   }, [fetchShop]);
 
   const categories = snapshot?.categories || [];
@@ -161,6 +167,9 @@ export default function HomePage() {
     }
     clearSession();
     setSession(null);
+    setCart({});
+    setSelectedCat("ALL");
+    setQuery("");
     showToast("Signed out securely");
     await fetchShop(shopCode, null);
   }

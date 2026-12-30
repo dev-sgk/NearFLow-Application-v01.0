@@ -99,6 +99,7 @@ fun Application.nerzoModule(
     monitor.subscribe(ApplicationStopped) {
         (smsGateway as? Closeable)?.close()
         (razorpayGateway as? Closeable)?.close()
+        DatabaseFactory.close()
     }
 
     install(CallLogging)
@@ -110,11 +111,14 @@ fun Application.nerzoModule(
         .filter { it.isNotEmpty() }
         .toSet()
     intercept(ApplicationCallPipeline.Plugins) {
+        call.response.headers.append("X-Content-Type-Options", "nosniff")
+        call.response.headers.append("X-Frame-Options", "DENY")
+        call.response.headers.append("Referrer-Policy", "no-referrer")
         val origin = call.request.headers[HttpHeaders.Origin]?.trimEnd('/')
+        val isLocalOrigin = origin == "http://localhost:3000" || origin == "http://127.0.0.1:3000"
         val allowed = origin != null && (
             origin in extraCorsOrigins ||
-                origin == "http://localhost:3000" ||
-                origin == "http://127.0.0.1:3000" ||
+                (!isProduction && isLocalOrigin) ||
                 origin == "https://nerzo.app" ||
                 origin == "https://www.nerzo.app" ||
                 (origin.startsWith("https://") && origin.endsWith(".vercel.app"))
@@ -123,6 +127,10 @@ fun Application.nerzoModule(
             call.response.headers.append(HttpHeaders.AccessControlAllowOrigin, origin)
             call.response.headers.append(HttpHeaders.Vary, "Origin")
             call.response.headers.append(HttpHeaders.AccessControlAllowCredentials, "true")
+            call.response.headers.append(
+                HttpHeaders.AccessControlExposeHeaders,
+                HttpHeaders.RetryAfter
+            )
             call.response.headers.append(
                 HttpHeaders.AccessControlAllowHeaders,
                 "Authorization, Content-Type, Idempotency-Key, X-Nerzo-Timestamp, X-Nerzo-Nonce, X-Nerzo-Signature"

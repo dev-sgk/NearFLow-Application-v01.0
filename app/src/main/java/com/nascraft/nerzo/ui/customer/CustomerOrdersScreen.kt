@@ -547,6 +547,21 @@ private fun RecurringPlanEditorSheet(
     onSave: (Product, Int, String, String, String, String) -> Unit
 ) {
     val canProducts = products.filter { it.categoryId == "cat_cans" }.ifEmpty { products }
+    if (canProducts.isEmpty()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "No products available yet to schedule.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = NeerColors.TextSecondary
+            )
+        }
+        return
+    }
     var selectedProduct by remember(existingPlan) {
         mutableStateOf(
             canProducts.firstOrNull { it.id == existingPlan?.productId } ?: canProducts.first()

@@ -35,6 +35,29 @@ export function AuthModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    if (open) {
+      const nextRole = defaultRole === "OWNER" ? "OWNER" : "CUSTOMER";
+      setRole(nextRole);
+      setPhone("");
+      setShopCode(nextRole === "CUSTOMER" ? currentShopCode : "");
+      setOtp("");
+      setDevOtp(null);
+      setActiveShopCode("");
+      setOtpSent(false);
+      setError(null);
+    }
+  }, [open, defaultRole, currentShopCode]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const digits = phone.replace(/\D/g, "").slice(-10);
@@ -42,7 +65,7 @@ export function AuthModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (digits.length !== 10) {
+    if (!/^[6-9]\d{9}$/.test(digits)) {
       setError("Enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -90,7 +113,12 @@ export function AuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-nerzo-ink/60 p-4 backdrop-blur-sm">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-nerzo-ink/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Login or Sign Up"
+    >
       <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
         <div className="nerzo-hero-gradient p-6 text-white">
           <div className="flex items-start justify-between">
@@ -123,6 +151,7 @@ export function AuthModal({
               <button
                 key={r}
                 type="button"
+                disabled={loading}
                 onClick={() => {
                   setRole(r);
                   setOtpSent(false);
