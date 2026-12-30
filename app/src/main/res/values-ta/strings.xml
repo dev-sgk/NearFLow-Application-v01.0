@@ -11,7 +11,7 @@
     <string name="choose_language_subtitle">சுயவிவரம் அல்லது அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்</string>
 
     <!-- Zepto/Swiggy Style Header & Search -->
-    <string name="delivery_eta_badge">விரைவு டெலிவரி</string>
+    <string name="delivery_eta_badge">விரைவு</string>
     <string name="greeting_welcome">வணக்கம்</string>
     <string name="greeting_hello">வணக்கம், %1$s</string>
     <string name="search_hint">தண்ணீர் கேன், அரிசி, பருப்பு தேடவும்…</string>
@@ -67,17 +67,17 @@
     <!-- Bottom Navigation -->
     <string name="nav_home">முகப்பு</string>
     <string name="nav_shop">கடை</string>
-    <string name="nav_orders">ஆர்டர்கள்</string>
+    <string name="nav_orders">ஆர்டர்</string>
     <string name="nav_profile">சுயவிவரம்</string>
-    <string name="nav_deliveries">டெலிவரிகள்</string>
+    <string name="nav_deliveries">டெலிவரி</string>
     <string name="nav_summary">சுருக்கம்</string>
-    <string name="nav_dashboard">டாஷ்போர்டு</string>
-    <string name="nav_customers">வாடிக்கையாளர்கள்</string>
+    <string name="nav_dashboard">முகப்பு</string>
+    <string name="nav_customers">பயனர்</string>
     <string name="nav_inventory">சரக்கு</string>
     <string name="nav_billing">பில்லிங்</string>
 
     <!-- Compact Stats Strip -->
-    <string name="stat_cans">இந்த மாதம்</string>
+    <string name="stat_cans">மாதம்</string>
     <string name="stat_due">மீதம்</string>
     <string name="stat_empty">காலி கேன்</string>
     <string name="cans_count_unit">%1$d கேன்</string>
@@ -224,11 +224,11 @@
 
     <!-- Phase 4: Owner Operations -->
     <string name="trial_banner_label">%1$s • %2$d நாட்கள் மீதம்</string>
-    <string name="kpi_today_orders">ஆர்டர்கள்</string>
+    <string name="kpi_today_orders">ஆர்டர்</string>
     <string name="kpi_revenue">வருமானம்</string>
-    <string name="kpi_low_stock">குறைந்த சரக்கு</string>
-    <string name="kpi_expiry_alerts">காலாவதி எச்சரிக்கை</string>
-    <string name="kpi_pending_dues">நிலுவைத் தொகை</string>
+    <string name="kpi_low_stock">குறைவு</string>
+    <string name="kpi_expiry_alerts">காலாவதி</string>
+    <string name="kpi_pending_dues">நிலுவை</string>
     <string name="reports_profit_title">வருமானம் &amp; லாப அறிக்கை</string>
     <string name="expenses_total_label">செலவுகள்</string>
     <string name="net_profit_label">நிகர மதிப்பீடு</string>
@@ -240,8 +240,8 @@
     <string name="advance_status_confirm">உறுதி செய்</string>
     <string name="advance_status_dispatch">அனுப்பு</string>
     <string name="load_sheet_subtitle">பகுதி வாரியாக மொத்த கேன்கள் &amp; பொருட்கள்</string>
-    <string name="customers_directory_tab">வாடிக்கையாளர்கள்</string>
-    <string name="month_end_billing_tab">மாத இறுதி பில்கள்</string>
+    <string name="customers_directory_tab">பயனர்</string>
+    <string name="month_end_billing_tab">பில்கள்</string>
     <string name="add_customer_cta">+ வாடிக்கையாளர் சேர்</string>
     <string name="record_payment_cta">பணம் பதிவு செய்</string>
     <string name="payment_recorded_toast">பணம் பதிவானது</string>
@@ -364,7 +364,7 @@
 
     <!-- Zepto-Style Dual Login/Signup & Merged Owner Flows -->
     <string name="login_cta">உள்நுழை</string>
-    <string name="login_signup_cta">உள்நுழை / பதிவு செய்</string>
+    <string name="login_signup_cta">உள்நுழை / பதிவு</string>
     <string name="auth_hero_title_customer">15 நிமிடத்தில் குடிநீர் &amp; மளிகை</string>
     <string name="auth_hero_title_owner">உங்கள் கடையை எளிதாக நடத்துங்கள்</string>
     <string name="auth_hero_subtitle">சில நொடிகளில் உள்நுழையவும் அல்லது பதிவு செய்யவும்</string>

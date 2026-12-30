@@ -175,7 +175,10 @@ fun PrimaryPillButton(
                 text = text,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = Color.White,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
             )
             if (trailingIcon != null) {
                 Spacer(modifier = Modifier.width(8.dp))
@@ -218,7 +221,8 @@ fun StickyCartBar(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.weight(1f)
             ) {
                 Box(
                     modifier = Modifier
@@ -246,10 +250,14 @@ fun StickyCartBar(
                         text = label,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.White,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.width(8.dp))
 
             Surface(
                 shape = RoundedCornerShape(10.dp),
@@ -263,8 +271,10 @@ fun StickyCartBar(
                     Text(
                         text = stringResource(R.string.view_cart_cta),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = NeerColors.DeepCobalt
+                        fontWeight = FontWeight.ExtraBold,
+                        color = NeerColors.DeepCobalt,
+                        maxLines = 1,
+                        softWrap = false
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
@@ -300,16 +310,18 @@ fun LanguageTogglePill(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(NeerDimens.PillRadius))
-                        .background(if (selected) NeerColors.SurfaceWhite else Color.Transparent)
+                        .background(if (selected) NeerColors.LemonVolt else Color.Transparent)
                         .clickable(role = Role.RadioButton) { onSelectLanguage(lang) }
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                        .padding(horizontal = 9.dp, vertical = 5.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = if (lang == AppLanguage.ENGLISH) "EN" else "தமிழ்",
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (selected) NeerColors.DeepSky else Color.White
+                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                        color = if (selected) NeerColors.DeepCobalt else Color.White,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
@@ -334,6 +346,9 @@ fun StatusChip(
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             color = contentColor,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
         )
     }
@@ -410,14 +425,18 @@ fun OrderProgressStepper(
         Spacer(modifier = Modifier.height(6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             labels.forEachIndexed { index, text ->
                 Text(
                     text = text,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = if (index == activeStep) FontWeight.Bold else FontWeight.Normal,
-                    color = if (index <= activeStep) NeerColors.TextPrimary else NeerColors.TextTertiary
+                    color = if (index <= activeStep) NeerColors.TextPrimary else NeerColors.TextTertiary,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
                 )
             }
         }
@@ -450,9 +469,10 @@ fun NeerFilterChipPill(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = if (selected) Color.White else NeerColors.TextPrimary,
+                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                color = if (selected) NeerColors.LemonVolt else NeerColors.TextPrimary,
                 maxLines = 1,
+                softWrap = false,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -470,8 +490,8 @@ fun NeerSegmentPill(
         shape = RoundedCornerShape(14.dp),
         color = if (selected) NeerColors.DeepCobalt else NeerColors.SurfaceWhite,
         border = BorderStroke(
-            width = 1.dp,
-            color = if (selected) NeerColors.DeepCobalt else NeerColors.CardStroke
+            width = if (selected) 1.5.dp else 1.dp,
+            color = if (selected) NeerColors.LemonVolt else NeerColors.CardStroke
         ),
         modifier = modifier
             .defaultMinSize(minHeight = 44.dp)

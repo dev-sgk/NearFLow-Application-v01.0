@@ -148,18 +148,19 @@ fun StorefrontTopHeader(
                     .statusBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
-                // Top bar: ETA badge on left, Language + Login/Account on right (zero greeting truncation)
+                // Top bar: ETA badge on left, Language + Login/Account on right (Tamil-safe, zero truncation)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = NeerColors.LemonVolt
+                        shape = RoundedCornerShape(10.dp),
+                        color = NeerColors.LemonVolt,
+                        modifier = Modifier.weight(1f, fill = false)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -182,14 +183,19 @@ fun StorefrontTopHeader(
                             Text(
                                 text = stringResource(R.string.delivery_eta_badge),
                                 style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = NeerColors.DeepCobalt
+                                fontWeight = FontWeight.ExtraBold,
+                                color = NeerColors.DeepCobalt,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
 
+                    Spacer(modifier = Modifier.weight(1f))
+
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         LanguageTogglePill(
@@ -209,7 +215,9 @@ fun StorefrontTopHeader(
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = NeerColors.DeepCobalt,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp)
                                 )
                             }
                         } else if (showSettingsButton) {
@@ -384,36 +392,37 @@ fun FloatingBottomBar(
                                 interactionSource = interactionSource,
                                 indication = null
                             ) { onSelectTab(item.route) }
-                            .padding(vertical = 4.dp),
+                            .padding(horizontal = 2.dp, vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
                         Box(
                             modifier = Modifier
-                                .width(if (active) 24.dp else 0.dp)
-                                .height(3.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .background(if (active) NeerColors.RoyalCobalt else Color.Transparent)
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = item.label,
-                            tint = tint,
-                            modifier = Modifier
-                                .size(22.dp)
-                                .graphicsLayer {
-                                    scaleX = iconScale
-                                    scaleY = iconScale
-                                }
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
+                                .clip(RoundedCornerShape(50))
+                                .background(if (active) NeerColors.LemonVolt else Color.Transparent)
+                                .padding(horizontal = 14.dp, vertical = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = item.icon,
+                                contentDescription = item.label,
+                                tint = if (active) NeerColors.DeepCobalt else NeerColors.TextTertiary,
+                                modifier = Modifier
+                                    .size(21.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    }
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = item.label,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            fontWeight = if (active) FontWeight.ExtraBold else FontWeight.Medium,
                             color = tint,
                             maxLines = 1,
+                            softWrap = false,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
