@@ -28,13 +28,21 @@ import { OwnerPortal } from "@/components/OwnerPortal";
 
 type ViewTab = "shop" | "orders" | "owner";
 
-function emojiFor(categoryId: string, name: string) {
+function productTheme(categoryId: string, name: string) {
   const s = `${categoryId} ${name}`.toLowerCase();
-  if (s.includes("water") || s.includes("can")) return "💧";
-  if (s.includes("rice")) return "🍚";
-  if (s.includes("dal") || s.includes("pulse")) return "🫘";
-  if (s.includes("oil")) return "🫒";
-  return "🛒";
+  if (s.includes("water") || s.includes("can")) {
+    return { emoji: "💧", bg: "from-sky-50 to-blue-100/80 ring-blue-200/60" };
+  }
+  if (s.includes("rice")) {
+    return { emoji: "🍚", bg: "from-amber-50 to-orange-100/70 ring-amber-200/60" };
+  }
+  if (s.includes("dal") || s.includes("pulse")) {
+    return { emoji: "🫘", bg: "from-yellow-50 to-lime-100/70 ring-lime-200/60" };
+  }
+  if (s.includes("oil")) {
+    return { emoji: "🫒", bg: "from-emerald-50 to-teal-100/70 ring-teal-200/60" };
+  }
+  return { emoji: "🛒", bg: "from-indigo-50 to-violet-100/70 ring-indigo-200/60" };
 }
 
 export default function HomePage() {
@@ -180,39 +188,63 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen pb-28">
-      {/* Header */}
-      <header className="nerzo-hero-gradient sticky top-0 z-30 text-white shadow-lg">
-        <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6">
+      {/* Frosted Glass Modern Header */}
+      <header className="nerzo-glass-nav sticky top-0 z-30">
+        <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               onClick={() => setTab("shop")}
-              className="flex items-center gap-2.5 text-left"
+              className="flex items-center gap-2.5 text-left transition hover:opacity-90"
             >
-              <NerzoLogo size={40} />
+              <div className="rounded-2xl shadow-sm ring-1 ring-nerzo-deep/10">
+                <NerzoLogo size={40} />
+              </div>
               <div>
-                <div className="text-xl font-extrabold leading-none tracking-tight">
+                <div className="flex items-center gap-1.5 text-xl font-extrabold leading-none tracking-tight text-nerzo-deep">
                   Nerzo
+                  <span className="h-2 w-2 rounded-full bg-nerzo-volt ring-2 ring-nerzo-deep" />
                 </div>
-                <div className="mt-0.5 text-[11px] font-semibold text-blue-100">
+                <div className="mt-0.5 text-[11px] font-semibold text-nerzo-muted">
                   {snapshot?.shop.name.en || "Fast Local Essentials"}
                 </div>
               </div>
             </button>
 
+            <nav className="hidden items-center gap-1 rounded-full border border-nerzo-stroke bg-white/80 p-1 shadow-sm md:flex">
+              {[
+                { id: "shop", label: "Storefront", icon: ShoppingBag },
+                { id: "orders", label: "Orders", icon: Package },
+                { id: "owner", label: "Owner", icon: Store },
+              ].map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => setTab(id as ViewTab)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+                    tab === id
+                      ? "bg-nerzo-deep text-nerzo-volt shadow-sm"
+                      : "text-nerzo-muted hover:text-nerzo-deep"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              ))}
+            </nav>
+
             <div className="flex items-center gap-2">
               {session ? (
                 <>
-                  <span className="hidden rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold sm:inline-flex sm:items-center sm:gap-1.5">
+                  <span className="hidden rounded-full border border-nerzo-stroke bg-nerzo-soft px-3 py-1.5 text-xs font-extrabold text-nerzo-deep sm:inline-flex sm:items-center sm:gap-1.5">
                     {session.role === "OWNER" ? (
-                      <Store className="h-3.5 w-3.5 text-nerzo-volt" />
+                      <Store className="h-3.5 w-3.5 text-nerzo-royal" />
                     ) : (
-                      <User className="h-3.5 w-3.5 text-nerzo-volt" />
+                      <User className="h-3.5 w-3.5 text-nerzo-royal" />
                     )}
                     {session.role} • {session.phone.slice(-4)}
                   </span>
                   <button
                     onClick={handleLogout}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-nerzo-stroke bg-white px-3.5 py-2 text-xs font-bold text-nerzo-ink transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Sign Out
@@ -224,7 +256,7 @@ export default function HomePage() {
                     setAuthDefaultRole("CUSTOMER");
                     setAuthOpen(true);
                   }}
-                  className="rounded-full bg-nerzo-volt px-4 py-2 text-xs font-extrabold text-nerzo-deep shadow-sm hover:opacity-95"
+                  className="rounded-full bg-nerzo-volt px-4 py-2 text-xs font-extrabold text-nerzo-deep shadow-sm ring-1 ring-nerzo-deep/15 transition hover:scale-[1.02] hover:shadow-md"
                 >
                   Login / Sign Up
                 </button>
@@ -232,19 +264,19 @@ export default function HomePage() {
             </div>
           </div>
 
-          <nav className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+          <nav className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar md:hidden">
             {[
               { id: "shop", label: "Storefront", icon: ShoppingBag },
               { id: "orders", label: "My Orders", icon: Package },
-              { id: "owner", label: "Owner Portal", icon: Store },
+              { id: "owner", label: "Owner", icon: Store },
             ].map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setTab(id as ViewTab)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
                   tab === id
-                    ? "bg-white text-nerzo-deep shadow-sm"
-                    : "bg-white/15 text-blue-100 hover:bg-white/25"
+                    ? "bg-nerzo-deep text-nerzo-volt shadow-sm"
+                    : "border border-nerzo-stroke bg-white text-nerzo-muted"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -258,40 +290,66 @@ export default function HomePage() {
       <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
         {tab === "shop" && (
           <div className="space-y-6">
-            {/* Hero */}
-            <div className="nerzo-hero-gradient flex flex-wrap items-center justify-between gap-5 rounded-3xl p-6 text-white shadow-card sm:p-8">
-              <div className="max-w-xl">
-                <span className="inline-flex items-center gap-1 rounded-full bg-nerzo-volt px-3 py-1 text-[11px] font-extrabold text-nerzo-deep">
-                  <Truck className="h-3 w-3" /> FAST LOCAL DELIVERY
+            {/* Modern Bento Hero */}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              <div className="nerzo-hero-gradient relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8 lg:col-span-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-nerzo-volt px-3 py-1 text-[11px] font-extrabold tracking-wide text-nerzo-deep shadow-sm">
+                  <Truck className="h-3.5 w-3.5" /> EXPRESS LOCAL DELIVERY
                 </span>
-                <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
+                <h1 className="mt-4 max-w-lg text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl">
                   {snapshot?.shop.name.en || "Your Needs. Our Flow."}
                 </h1>
-                <p className="mt-2 text-sm text-blue-100">
-                  Fresh water cans, rice, dal, cooking oil, and daily home
-                  essentials — straight from your trusted neighbourhood shop.
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-blue-100">
+                  Fresh water cans, rice, dal, cooking oil &amp; everyday home
+                  essentials delivered fast from trusted neighbourhood shops.
                 </p>
+                <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
+                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur">
+                    Doorstep in 15–30 mins
+                  </span>
+                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur">
+                    Empty Can Tracking
+                  </span>
+                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur">
+                    Easy Month-End Pay
+                  </span>
+                </div>
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  fetchShop(shopInput, session);
-                }}
-                className="flex w-full gap-2 sm:w-auto"
-              >
-                <input
-                  value={shopInput}
-                  onChange={(e) => setShopInput(e.target.value.toUpperCase())}
-                  placeholder="Shop code (NERZO)"
-                  className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold uppercase text-nerzo-ink outline-none sm:w-44"
-                />
-                <button
-                  type="submit"
-                  className="shrink-0 rounded-xl bg-nerzo-volt px-4 py-2.5 text-sm font-extrabold text-nerzo-deep hover:opacity-95"
+
+              <div className="nerzo-card flex flex-col justify-between rounded-3xl p-6">
+                <div>
+                  <span className="inline-block rounded-full bg-nerzo-soft px-3 py-1 text-[11px] font-extrabold text-nerzo-deep">
+                    LIVE STORE
+                  </span>
+                  <h2 className="mt-3 text-lg font-extrabold text-nerzo-ink">
+                    Switch Shop Code
+                  </h2>
+                  <p className="mt-1 text-xs text-nerzo-muted">
+                    Enter your neighbourhood shop code to browse their live
+                    catalog &amp; place orders.
+                  </p>
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    fetchShop(shopInput, session);
+                  }}
+                  className="mt-4 space-y-2.5"
                 >
-                  Open
-                </button>
-              </form>
+                  <input
+                    value={shopInput}
+                    onChange={(e) => setShopInput(e.target.value.toUpperCase())}
+                    placeholder="e.g. NERZO or MAHESH20"
+                    className="w-full rounded-xl border border-nerzo-stroke bg-nerzo-canvas px-3.5 py-2.5 text-sm font-bold uppercase text-nerzo-ink outline-none focus:border-nerzo-royal focus:bg-white"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full rounded-xl bg-gradient-to-r from-nerzo-deep to-nerzo-royal px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:opacity-95"
+                  >
+                    Open Storefront →
+                  </button>
+                </form>
+              </div>
             </div>
 
             {/* Search & Categories */}
@@ -353,42 +411,65 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {products.map((p) => {
                   const qty = cart[p.id] || 0;
+                  const theme = productTheme(p.categoryId, p.name.en);
+                  const lowStock = p.stockCount <= p.reorderLevel;
                   return (
                     <div
                       key={p.id}
-                      className="flex flex-col rounded-2xl border border-nerzo-stroke bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:shadow-lg"
+                      className="nerzo-card flex flex-col rounded-2xl p-4"
                     >
-                      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-nerzo-soft text-3xl">
-                        {emojiFor(p.categoryId, p.name.en)}
+                      <div className="mb-3 flex items-start justify-between gap-2">
+                        <div
+                          className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 ${theme.bg}`}
+                        >
+                          {theme.emoji}
+                        </div>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
+                            !p.isAvailable
+                              ? "bg-red-50 text-red-700"
+                              : lowStock
+                              ? "bg-amber-50 text-amber-800"
+                              : "bg-nerzo-soft text-nerzo-royal"
+                          }`}
+                        >
+                          {!p.isAvailable
+                            ? "Sold out"
+                            : lowStock
+                            ? `${p.stockCount} left`
+                            : "In stock"}
+                        </span>
                       </div>
                       <h3 className="text-sm font-extrabold text-nerzo-ink sm:text-base">
                         {p.name.en}
                       </h3>
-                      <p className="text-xs text-nerzo-muted">
-                        {p.unit.en} • Stock: {p.stockCount}
+                      <p className="mt-0.5 text-xs font-medium text-nerzo-muted">
+                        {p.unit.en}
                       </p>
                       <div className="mt-auto flex items-center justify-between pt-4">
-                        <span className="text-lg font-extrabold text-nerzo-deep">
+                        <span className="text-lg font-extrabold tracking-tight text-nerzo-deep">
                           ₹{p.priceInr}
                         </span>
                         {!p.isAvailable ? (
-                          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-                            Out of stock
+                          <span className="rounded-xl bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-500">
+                            Unavailable
                           </span>
                         ) : qty > 0 ? (
-                          <div className="flex items-center gap-2 rounded-xl bg-nerzo-deep px-2 py-1 text-white">
+                          <div className="flex items-center gap-2 rounded-xl bg-nerzo-deep px-2.5 py-1.5 text-white shadow-sm">
                             <button
                               onClick={() => updateQty(p.id, -1)}
-                              className="text-nerzo-volt"
+                              className="text-nerzo-volt transition hover:scale-110"
+                              aria-label={`Decrease ${p.name.en}`}
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="min-w-[14px] text-center text-xs font-extrabold">
+                            <span className="min-w-[16px] text-center text-xs font-extrabold">
                               {qty}
                             </span>
                             <button
                               onClick={() => updateQty(p.id, 1)}
-                              className="text-nerzo-volt"
+                              className="text-nerzo-volt transition hover:scale-110"
+                              aria-label={`Increase ${p.name.en}`}
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -396,7 +477,7 @@ export default function HomePage() {
                         ) : (
                           <button
                             onClick={() => updateQty(p.id, 1)}
-                            className="rounded-xl bg-nerzo-soft px-3 py-1.5 text-xs font-extrabold text-nerzo-deep hover:bg-blue-100"
+                            className="rounded-xl border border-nerzo-royal/20 bg-nerzo-soft px-3.5 py-1.5 text-xs font-extrabold text-nerzo-deep transition hover:border-nerzo-deep hover:bg-nerzo-deep hover:text-nerzo-volt"
                           >
                             ADD +
                           </button>

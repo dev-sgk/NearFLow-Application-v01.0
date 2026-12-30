@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Nerzo — Fast Local Essentials & Delivery",
   description:
-    "Order water cans, rice, dal, oil, and everyday home essentials from trusted local shops. Full Customer, Delivery, and Shop Owner platform.",
+    "Order water cans, rice, dal, oil, and everyday home essentials from trusted local shops. Full Customer and Shop Owner platform.",
 };
 
 export const viewport: Viewport = {
@@ -19,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="antialiased min-h-screen bg-nerzo-canvas text-nerzo-ink">
+    <html lang="en" className={plusJakarta.variable}>
+      <body className="font-sans antialiased min-h-screen text-nerzo-ink">
         {children}
       </body>
     </html>
